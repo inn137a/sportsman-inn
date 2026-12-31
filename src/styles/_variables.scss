@@ -1,0 +1,32 @@
+:root {
+  /* BRAND COLORS */
+  --navy: #0b2d45;
+  --teal: #0f7c80;
+  --gold: #f5b82e;
+
+  /* BACKGROUND COLORS */
+  --sand: #faf7f0;
+  --mist: #e8f1f4;
+  --white: #ffffff;
+
+  /* TEXT COLORS */
+  --ink: #4a5b68;
+  --muted: #71808b;
+
+  /* DESIGN */
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 26px;
+
+  /* SHADOWS */
+  --shadow: 0 14px 40px #08243a17;
+  --shadow-hover: 0 22px 50px #08243a25;
+
+  /* SPACING */
+  --section-space: clamp(3rem, 6vw, 5.5rem);
+  --container-space: clamp(16px, 2.5vw, 40px);
+
+  /* TRANSITIONS */
+  --transition: 0.3s ease;
+  --transition-slow: 0.6s ease;
+}

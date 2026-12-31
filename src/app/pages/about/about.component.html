@@ -1,0 +1,193 @@
+
+<main class="about-page">
+
+  <!-- HERO -->
+  <app-page-hero
+    eyebrow="DISCOVER THE SPORTSMAN INN"
+    title="Quaint Charm, Modern Comfort!"
+    text="Your gateway to fishing, history and small-town hospitality in Plymouth, North Carolina."
+    [image]="image"
+  />
+
+  <!-- INTRODUCTION -->
+  <section class="about-intro">
+    <div class="about-container intro-grid">
+
+      <div class="intro-copy" appReveal>
+        <span class="section-eyebrow">WELCOME TO PLYMOUTH</span>
+
+        <h2>
+          Discover the
+          <span>Sportsman Inn.</span>
+        </h2>
+
+        <p>
+          Welcome to the Sportsman Inn, a charming historic gem nestled
+          in the heart of Plymouth, North Carolina.
+        </p>
+
+        <p>
+          Located at 990 US-64, our quaint 32-room motel offers the
+          perfect blend of small-town hospitality and modern convenience.
+          Whether you're visiting for world-class fishing, Civil War
+          history or a peaceful getaway along the Roanoke River,
+          we're your home away from home.
+        </p>
+
+        <div class="intro-address">
+          <span class="address-icon">⌖</span>
+          <span>990 US-64, Plymouth, North Carolina</span>
+        </div>
+      </div>
+
+      <div class="intro-visual" appReveal>
+        <img
+          [src]="photo.exterior"
+          alt="Sportsman Inn in Plymouth, North Carolina"
+          loading="lazy"
+        />
+
+        <div class="room-count">
+          <strong>32</strong>
+          <span>ROOMS</span>
+          <small>One welcoming destination</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STORY SECTIONS -->
+  <section class="about-stories">
+
+    <div class="stories-heading" appReveal>
+      <span class="section-eyebrow">THE SPORTSMAN INN EXPERIENCE</span>
+      <h2>A stay shaped by <span>comfort and adventure.</span></h2>
+      <p>
+        From a refreshed classic motel to the outdoor adventures
+        waiting nearby, discover what makes our location special.
+      </p>
+    </div>
+
+    @for (s of sections; track s.number; let i = $index; let odd = $odd) {
+      <article class="story-row" [class.story-reverse]="odd">
+
+        <div class="story-photo" appReveal [delay]="i * 100">
+          <img
+            [src]="s.image"
+            [alt]="s.alt"
+            loading="lazy"
+          />
+
+          <span class="photo-number">{{ s.number }}</span>
+        </div>
+
+        <div class="story-copy" appReveal [delay]="i * 100">
+          <span class="story-number">{{ s.number }} / 03</span>
+          <span class="section-eyebrow">{{ s.eyebrow }}</span>
+
+          <h2>{{ s.title }}</h2>
+
+          <p>{{ s.text }}</p>
+          <p class="story-detail">{{ s.detail }}</p>
+
+          @if (s.number === '01') {
+            <a routerLink="/rooms" class="story-link">
+              Explore Our Rooms <span>↗</span>
+            </a>
+          }
+
+          @if (s.number === '02') {
+            <a routerLink="/amenities" class="story-link">
+              Discover Our Amenities <span>↗</span>
+            </a>
+          }
+
+          @if (s.number === '03') {
+            <a routerLink="/attractions" class="story-link">
+              Explore Local Attractions <span>↗</span>
+            </a>
+          }
+        </div>
+
+      </article>
+    }
+
+  </section>
+
+  <!-- HOSPITALITY -->
+  <section class="hospitality-section">
+    <div class="about-container hospitality-grid">
+
+      <div class="hospitality-image" appReveal>
+        <img
+          [src]="photo.patio"
+          alt="A welcoming outdoor space at Sportsman Inn"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="hospitality-copy" appReveal>
+        <span class="section-eyebrow">THE WARMTH OF SMALL-TOWN HOSPITALITY</span>
+
+        <h2>
+          More than a place to sleep.
+          <span>Your local connection.</span>
+        </h2>
+
+        <p>
+          At the Sportsman Inn, we pride ourselves on being more than
+          just a place to stay. We're your local connection to everything
+          Plymouth has to offer.
+        </p>
+
+        <p>
+          Our friendly staff is always ready to share recommendations
+          for local dining, nearby attractions and the best fishing
+          spots of the season.
+        </p>
+
+        <a routerLink="/contact" class="story-link">
+          Get In Touch <span>↗</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BOOKING CTA -->
+  <section class="about-booking">
+    <div class="booking-decoration decoration-left"></div>
+    <div class="booking-decoration decoration-right"></div>
+
+    <div class="booking-content" appReveal>
+      <span class="section-eyebrow">YOUR PLYMOUTH GETAWAY STARTS HERE</span>
+
+      <h2>
+        Experience the charm.
+        <span>Enjoy the comfort. Discover Plymouth.</span>
+      </h2>
+
+      <p>
+        Make the Sportsman Inn part of your next North Carolina adventure.
+        We look forward to welcoming you.
+      </p>
+
+      <div class="booking-actions">
+        <a
+          [href]="bookingUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="booking-button"
+        >
+          Book Your Stay <span>→</span>
+        </a>
+
+        <a routerLink="/rooms" class="booking-secondary">
+          Explore Rooms
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>

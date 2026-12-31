@@ -1,0 +1,38 @@
+import { img } from './assets';
+
+export const GALLERY: { src: string; cat: 'Property' | 'Rooms' }[] = [
+  ...[
+    'gallery-01-1779231806-0',
+    'gallery-02-1779231816-0',
+    'gallery-03-1779231827-0',
+    'gallery-04-1779231837-0',
+    'gallery-05-1779231848-0',
+    'gallery-06-1779231859-0',
+    'gallery-07-1779231869-0',
+    'gallery-08-1779231880-0',
+    'gallery-09-1779231890-0',
+    'gallery-10-1779231901-0',
+    'gallery-11-1779234071-0',
+    'gallery-12-1779231922-0',
+    'sportsman-truck-and-boat-parking-1780145087-0',
+    'sportsman-swing-1780145087-0',
+    'sportsman-coin-laundry-1780145086-0',
+    'sportsman-coffee-bar-1780145086-0',
+    'sign2-1778089392-0',
+  ].map((n) => ({ src: img(n), cat: 'Property' as const })),
+  ...[
+    'king-angle-4-1797351450-0',
+    'king-angle-3-1797351450-0',
+    'king-angle-2-1797351449-0',
+    'king-angle-1-1797351448-0',
+    'double-queen17-1778089889-0',
+    'double-queen16-1778089869-0',
+    'double-queen4-1778089848-0',
+    'double-queen14-1778089818-0',
+    'double-queen12-1778089765-0',
+    'double-full-1778089725-0',
+    'bathroom10-1778089747-0',
+    'bathrrom10-1778089880-0',
+    'vanity10-1778089776-0',
+  ].map((n) => ({ src: img(n), cat: 'Rooms' as const })),
+];

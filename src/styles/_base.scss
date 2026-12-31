@@ -1,0 +1,83 @@
+
+/* GLOBAL RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  min-width: 320px;
+  font-family: Manrope, system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  background: #fff;
+  overflow-x: hidden;
+}
+
+/* IMAGES */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* LINKS */
+a {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+/* HEADINGS */
+h1,
+h2,
+h3,
+h4 {
+  font-family: Fraunces, Georgia, serif;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  margin: 0.2rem 0 1rem;
+}
+
+h2 em {
+  color: var(--teal);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+h3 a {
+  color: inherit;
+}
+
+/* ACCESSIBILITY */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* MOBILE TYPOGRAPHY */
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+  }
+}

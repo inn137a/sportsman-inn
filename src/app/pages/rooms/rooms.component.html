@@ -1,0 +1,40 @@
+
+<app-page-hero
+  eyebrow="ACCOMMODATIONS"
+  title="Find Your Perfect Stay"
+  text="Relax in thoughtfully appointed rooms with the comfort and essentials you need for a memorable stay."
+  [image]="photo.queen"
+/>
+
+<section class="rooms-section">
+  <div class="rooms-container">
+
+    <div class="rooms-heading" appReveal>
+      <div>
+        <span class="section-eyebrow">OUR ACCOMMODATIONS</span>
+        <h2>Comfort for Every Kind of Stay</h2>
+        <p>Explore our rooms and find the right space for your visit.</p>
+      </div>
+      <span class="room-total">{{ rooms.length }} Room Types</span>
+    </div>
+
+    <div class="rooms-grid">
+      @for (r of rooms; track r.slug; let i = $index) {
+        <app-room-card
+          [room]="r"
+          appReveal
+          [delay]="i * 100"
+        />
+      }
+    </div>
+
+    <div class="rooms-note">
+      <p>
+        Rates vary depending on your travel dates.
+        <a [href]="site.tel">{{ site.phone }}</a>
+        for assistance.
+      </p>
+    </div>
+
+  </div>
+</section>

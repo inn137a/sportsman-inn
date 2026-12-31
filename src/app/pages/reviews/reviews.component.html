@@ -1,0 +1,31 @@
+<app-page-hero
+  eyebrow="Guest reviews"
+  title="Your stay, your stories"
+  text="Scores collected independently on each platform."
+  [image]="image"
+/>
+<section class="section">
+  <div class="wrap">
+    <div class="grid">
+      @for (r of ratings; track r.source) {
+        <div class="card pad center">
+          <h2>{{ r.score }} / {{ r.outOf }}</h2>
+          <p>{{ r.source }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+<section class="section sand">
+  <div class="wrap grid">
+    @for (r of reviews; track r.name; let i = $index) {
+      <figure class="card pad" appReveal [delay]="(i % 3) * 100">
+        <blockquote>“{{ r.text }}”</blockquote>
+        <figcaption>
+          <b>{{ r.name }}</b
+          ><br />{{ r.when }} · Google
+        </figcaption>
+      </figure>
+    }
+  </div>
+</section>

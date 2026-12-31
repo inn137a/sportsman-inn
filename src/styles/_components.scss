@@ -1,0 +1,125 @@
+
+/* CARDS */
+.card {
+  min-width: 0;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 42px #08243a2b;
+}
+
+/* CARD IMAGES */
+.pic {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: var(--mist);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: block;
+  background: var(--mist);
+}
+
+/* CARD CONTENT */
+.pad {
+  padding: 1.2rem;
+}
+
+.pad h3 {
+  margin: 0 0 0.4rem;
+}
+
+.pad p {
+  margin: 0 0 0.6rem;
+}
+
+/* PILLS */
+.pill {
+  display: inline-block;
+  background: var(--mist);
+  color: var(--teal);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+}
+
+/* FEATURE LIST */
+.ticks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.ticks li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.ticks app-icon {
+  color: var(--teal);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.filters button {
+  border: 1px solid #cfdfe6;
+  background: #fff;
+  color: var(--navy);
+  padding: 0.55rem 1.2rem;
+  border-radius: 99px;
+  font: 600 0.88rem Manrope, sans-serif;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.filters button:hover {
+  border-color: var(--gold);
+  color: var(--teal);
+}
+
+.filters button[aria-pressed='true'] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .filters button {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

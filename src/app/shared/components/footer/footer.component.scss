@@ -1,0 +1,258 @@
+
+:host {
+  display: block;
+  --footer-navy: #092b42;
+  --footer-deep: #061e30;
+  --footer-teal: #087e80;
+  --footer-gold: #f5b82e;
+}
+
+footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: 65px;
+  color: #c5d5de;
+  font-size: 0.9rem;
+  background:
+    radial-gradient(circle at 85% 10%, #087e8025, transparent 28%),
+    linear-gradient(125deg, var(--footer-deep), var(--footer-navy));
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  top: -270px;
+  left: 12%;
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px #ffffff08,
+    0 0 0 75px #ffffff05;
+  pointer-events: none;
+}
+
+.wrap {
+  width: min(1380px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr 1fr;
+  gap: clamp(25px, 3vw, 48px);
+  padding-bottom: 55px;
+}
+
+.cols > div {
+  min-width: 0;
+}
+
+img {
+  display: block;
+  height: 72px;
+  max-width: 100%;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 9px;
+  padding: 6px 12px;
+  transition: transform 0.35s ease;
+}
+
+.cols > div:first-child img:hover {
+  transform: translateY(-4px);
+}
+
+.cols > div:first-child p {
+  max-width: 350px;
+  margin: 22px 0 0;
+  color: #b8cbd5;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+h4 {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 25px;
+  padding-bottom: 12px;
+  color: #fff;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+h4::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--footer-gold);
+}
+
+ul,
+dl {
+  display: grid;
+  gap: 13px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.two {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  color: #c5d5de;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+a:hover {
+  color: var(--footer-gold);
+}
+
+.two a:hover {
+  transform: translateX(4px);
+}
+
+ul app-icon {
+  flex-shrink: 0;
+  color: var(--footer-gold);
+  font-size: 1rem;
+}
+
+dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffffff16;
+}
+
+dt {
+  color: #a9bfcb;
+  font-size: 0.84rem;
+}
+
+dd {
+  margin: 0;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* BOTTOM COPYRIGHT BAR */
+
+.legal {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #ffffff1c;
+  padding-block: 22px;
+  color: #a9bfcb;
+  font-size: 0.79rem;
+}
+
+.legal > span:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.legal a {
+  margin: 0;
+  color: #c5d5de;
+  font-size: 0.79rem;
+}
+
+.legal a:hover {
+  color: var(--footer-gold);
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .cols {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  footer {
+    padding-top: 42px;
+  }
+
+  .wrap {
+    width: calc(100% - 36px);
+  }
+
+  .cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+    padding-bottom: 38px;
+  }
+
+  .cols > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .cols > div:first-child p {
+    max-width: 100%;
+    margin-top: 16px;
+  }
+
+  h4 {
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+  }
+
+  ul,
+  dl {
+    gap: 11px;
+  }
+
+  .two {
+    grid-template-columns: 1fr;
+  }
+
+  .legal {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+
+  .cols > div:first-child {
+    grid-column: auto;
+  }
+}

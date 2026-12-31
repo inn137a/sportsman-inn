@@ -1,0 +1,150 @@
+
+<app-page-hero
+  eyebrow="LOCAL EVENTS & EXPERIENCES"
+  title="What's Happening Around You?"
+  text="From community festivals to live entertainment, discover exciting events during your stay."
+  [image]="image"
+/>
+
+<main class="events-page">
+
+  <!-- INTRO -->
+  <section class="events-intro">
+    <div class="events-wrap">
+      <div class="intro-copy" appReveal>
+        <span class="section-label">MAKE THE MOST OF YOUR STAY</span>
+        <h2>Make Your Stay <em>More Memorable.</em></h2>
+        <p>
+          Discover festivals, family activities, cultural experiences
+          and live entertainment happening around the region.
+          There's always something new to explore.
+        </p>
+      </div>
+
+      <div class="intro-stat" appReveal [delay]="150">
+        <span class="stat-number">{{ events.length }}</span>
+        <span class="stat-label">Upcoming Events</span>
+        <span class="stat-caption">Around the region</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS LIST -->
+  <section class="events-list-section">
+    <div class="events-wrap">
+
+      <div class="events-heading" appReveal>
+        <div>
+          <span class="section-label">EXPLORE WHAT'S ON</span>
+          <h2>Events Worth <em>Experiencing</em></h2>
+          <p>Find something special to add to your trip.</p>
+        </div>
+
+        <span class="events-total">
+          {{ events.length }} EVENTS
+        </span>
+      </div>
+
+      @if (events.length) {
+        <div class="events-grid">
+
+          @for (e of events; track e.date + e.name; let i = $index) {
+            <article
+              class="event-card"
+              appReveal
+              [delay]="(i % 3) * 100"
+            >
+
+              <!-- DATE -->
+              <div class="event-date">
+                <span class="date-day">
+                  {{ e.date | date:'dd' }}
+                </span>
+                <span class="date-month">
+                  {{ e.date | date:'MMM' }}
+                </span>
+                <span class="date-year">
+                  {{ e.date | date:'yyyy' }}
+                </span>
+              </div>
+
+              <!-- EVENT DETAILS -->
+              <div class="event-content">
+
+                <div class="event-topline">
+                  <span class="event-category">{{ e.cat }}</span>
+                  <span class="event-weekday">
+                    {{ e.date | date:'EEEE' }}
+                  </span>
+                </div>
+
+                <h3>{{ e.name }}</h3>
+
+                <div class="event-venue">
+                  <span class="venue-icon">⌖</span>
+                  <span>{{ e.venue }}</span>
+                </div>
+
+                <div class="event-footer">
+                  <span class="event-date-label">
+                    {{ label(e.date) }}
+                  </span>
+
+                  <a
+                    [href]="'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.venue)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="event-directions"
+                  >
+                    Get Directions
+                    <span>↗</span>
+                  </a>
+                </div>
+
+              </div>
+
+            </article>
+          }
+
+        </div>
+      } @else {
+        <div class="events-empty">
+          <span class="empty-symbol">✦</span>
+          <h3>Something exciting may be coming soon.</h3>
+          <p>
+            There are currently no upcoming events listed.
+            Contact our front desk for local recommendations.
+          </p>
+          <a routerLink="/contact">Contact Us</a>
+        </div>
+      }
+
+      <div class="events-note" appReveal>
+        <span class="note-icon">i</span>
+        <p>
+          Event dates, schedules and availability may change.
+          Please check directly with the event organizer before making plans.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="events-cta">
+    <div class="events-wrap">
+      <div class="cta-copy" appReveal>
+        <span class="section-label">YOUR STAY STARTS HERE</span>
+        <h2>Explore More. Enjoy Every Moment.</h2>
+        <p>
+          Make Sportsman Inn your comfortable base while you
+          discover everything happening around the region.
+        </p>
+        <a routerLink="/rooms" class="cta-link">
+          Explore Our Rooms <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>

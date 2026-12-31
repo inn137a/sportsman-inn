@@ -1,0 +1,20 @@
+<app-page-hero
+  eyebrow="FAQ"
+  title="Good to know"
+  text="Policies and answers before you arrive."
+  [image]="image"
+/>
+<section class="section">
+  <div class="wrap narrow">
+    @for (f of faqs; track f.q) {
+      <details name="faq">
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+    }
+    <p class="center">
+      Still unsure? Call <a [href]="site.tel">{{ site.phone }}</a> or
+      <a routerLink="/contact">send a message</a>.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<app-page-hero
+  eyebrow="Contact"
+  title="We're here to help"
+  text="A real person reads and answers every message."
+  [image]="image"
+/>
+<section class="section">
+  <div class="wrap cols">
+    <div>
+      <h2>Visit or call</h2>
+      <p>
+        <a [href]="site.tel"><app-icon name="phone" /> {{ site.phone }}</a>
+      </p>
+      <p>
+        <a [href]="'mailto:' + site.email"><app-icon name="mail" /> {{ site.email }}</a>
+      </p>
+      <p>
+        <a [href]="site.directions" target="_blank" rel="noopener"
+          ><app-icon name="pin" /> {{ site.street }}, {{ site.city }}</a
+        >
+      </p>
+      <iframe [src]="map" title="Map to Sportsman Inn" loading="lazy"></iframe>
+    </div>
+    <form class="card pad" [formGroup]="form" (ngSubmit)="send()" novalidate>
+      <h2>Send a message</h2>
+      <div class="row">
+        <label>First name<input formControlName="first" autocomplete="given-name" /></label>
+        <label>Last name<input formControlName="last" autocomplete="family-name" /></label>
+      </div>
+      <div class="row">
+        <label>Email<input type="email" formControlName="email" autocomplete="email" /></label>
+        <label>Phone<input type="tel" formControlName="phone" autocomplete="tel" /></label>
+      </div>
+      <label
+        >Reason
+        <select formControlName="reason">
+          @for (r of reasons; track r) {
+            <option>{{ r }}</option>
+          }
+        </select>
+      </label>
+      <label>Message<textarea rows="5" formControlName="message"></textarea></label>
+      <label class="check"
+        ><input type="checkbox" formControlName="sms" />
+        <span
+          >Optional: I agree to receive text messages from {{ site.name }}. Msg and data rates may
+          apply. Reply STOP to cancel.</span
+        ></label
+      >
+      <button class="btn" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Sending…' : 'Send message' }}
+      </button>
+      <p role="status" aria-live="polite">{{ status() }}</p>
+    </form>
+  </div>
+</section>

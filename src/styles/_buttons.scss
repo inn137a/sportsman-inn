@@ -1,0 +1,52 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 99px;
+  border: 2px solid var(--teal);
+  background: var(--teal);
+  color: #fff;
+  font:
+    800 0.9rem Manrope,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+  white-space: nowrap;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px #08243a33;
+}
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+.btn.ghost {
+  background: transparent;
+  border-color: currentColor;
+  color: inherit;
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+.link app-icon {
+  transition: translate 0.25s;
+}
+.link:hover app-icon {
+  translate: 5px 0;
+}

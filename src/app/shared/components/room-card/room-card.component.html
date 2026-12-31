@@ -1,0 +1,149 @@
+<article class="room-card">
+
+  <!-- ROOM IMAGE SLIDER -->
+<div
+  class="room-image"
+  tabindex="0"
+  role="region"
+  aria-label="Room photo gallery. Use left and right arrow keys to change images."
+  (keydown)="onImageKeydown($event)"
+>
+
+    @for (p of room().photos; track p; let n = $index) {
+      <img
+        [src]="p"
+        [alt]="room().name + ' photo ' + (n + 1)"
+        [class.active]="n === i()"
+        loading="lazy"
+        (click)="openLightbox(n)"
+      />
+    }
+
+    <div class="image-overlay"></div>
+
+    <span class="room-tag">{{ room().tag }}</span>
+
+    <span class="photo-hint">VIEW PHOTOS</span>
+
+    <button
+      class="slider-btn previous"
+      (click)="move(-1)"
+      aria-label="Previous photo"
+    >
+      <app-icon name="left" />
+    </button>
+
+    <button
+      class="slider-btn next"
+      (click)="move(1)"
+      aria-label="Next photo"
+    >
+      <app-icon name="right" />
+    </button>
+
+    <span class="photo-count">
+      {{ i() + 1 }} / {{ room().photos.length }}
+    </span>
+
+  </div>
+
+  <!-- ROOM INFORMATION -->
+  <div class="room-content">
+
+    <div class="room-heading">
+      <span class="room-subtitle">{{ room().tag }}</span>
+
+      <h3>
+        <a [routerLink]="['/rooms', room().slug]">
+          {{ room().name }}
+        </a>
+      </h3>
+    </div>
+
+    <p class="room-description">
+      {{ room().blurb }}
+    </p>
+
+    <!-- ROOM FEATURES -->
+    <ul class="room-meta">
+      <li>
+        <app-icon name="users" />
+        <span>{{ room().sleeps }} Guests</span>
+      </li>
+
+      <li>
+        <app-icon name="bed" />
+        <span>{{ room().beds }} Beds</span>
+      </li>
+
+      <li>
+        <app-icon name="wifi" />
+        <span>Free Wi-Fi</span>
+      </li>
+    </ul>
+
+    <!-- ACTIONS -->
+    <div class="room-actions">
+
+      <a
+        class="booking-btn"
+        [href]="site.booking"
+        target="_blank"
+        rel="noopener"
+      >
+        Check Rates
+        <app-icon name="arrow" />
+      </a>
+
+      <a
+        class="details-link"
+        [routerLink]="['/rooms', room().slug]"
+      >
+        View Details
+        <span class="details-arrow">→</span>
+      </a>
+
+    </div>
+
+  </div>
+</article>
+
+<!-- FULLSCREEN IMAGE PREVIEW -->
+@if (lightboxOpen()) {
+  <div class="lightbox" (click)="closeLightbox()">
+
+    <button
+      class="lightbox-close"
+      (click)="closeLightbox()"
+      aria-label="Close preview"
+    >&#215;</button>
+
+    <button
+      class="lightbox-nav previous"
+      (click)="lightboxMove($event, -1)"
+      aria-label="Previous image"
+    >
+      <app-icon name="left" />
+    </button>
+
+    <img
+      class="lightbox-image"
+      [src]="room().photos[lightboxIndex()]"
+      [alt]="room().name"
+      (click)="$event.stopPropagation()"
+    />
+
+    <button
+      class="lightbox-nav next"
+      (click)="lightboxMove($event, 1)"
+      aria-label="Next image"
+    >
+      <app-icon name="right" />
+    </button>
+
+    <span class="lightbox-count">
+      {{ lightboxIndex() + 1 }} / {{ room().photos.length }}
+    </span>
+
+  </div>
+}

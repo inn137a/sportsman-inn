@@ -1,0 +1,356 @@
+<section class="hero" aria-label="Welcome">
+  @for (s of slides; track s.src; let i = $index) {
+    <img [src]="s.src" [alt]="s.alt" [class.on]="i === slide()" />
+  }
+  <div class="shade"></div>
+  <div class="wrap copy">
+    <p class="eyebrow">Plymouth · North Carolina</p>
+    <h1>A comfortable stay, <em>minutes from the river</em></h1>
+    <p class="lead">
+      Honest prices, clean renovated rooms, free breakfast and a spot to charge your boat.
+    </p>
+    <div class="btns">
+      <a class="btn gold" [href]="site.booking" target="_blank" rel="noopener"
+        >Check availability</a
+      >
+      <a class="btn ghost" routerLink="/contact">Contact us</a>
+    </div>
+    <div class="dots">
+      @for (s of slides; track s.src; let i = $index) {
+        <button
+          [class.on]="i === slide()"
+          (click)="slide.set(i)"
+          [attr.aria-label]="'Show photo ' + (i + 1)"
+        ></button>
+      }
+    </div>
+  </div>
+
+</section>
+
+<div class="facilities-wrap">
+  <ul class="wrap strip">
+
+    <!-- Breakfast -->
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-3Z"/>
+        <path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>
+        <path d="M8 2v2M12 2v2M16 2v2"/>
+      </svg>
+      <span>Free Breakfast</span>
+    </li>
+
+    <!-- Wi-Fi -->
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 8.5a15 15 0 0 1 20 0"/>
+        <path d="M5 12a10.5 10.5 0 0 1 14 0"/>
+        <path d="M8.5 15.5a5.5 5.5 0 0 1 7 0"/>
+        <circle cx="12" cy="19" r="1"/>
+      </svg>
+      <span>Free Wi-Fi</span>
+    </li>
+
+    <!-- Parking -->
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 21V3h7a6 6 0 0 1 0 12H5"/>
+        <path d="M9 7v4h3a2 2 0 0 0 0-4H9"/>
+      </svg>
+      <span>Free Parking</span>
+    </li>
+
+    <!-- Boat Charging -->
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/>
+      </svg>
+      <span>Boat Charging</span>
+    </li>
+
+    <!-- Dog Friendly -->
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 20s-8-4.5-8-10a4 4 0 0 1 7.5-2A4 4 0 0 1 20 10c0 5.5-8 10-8 10Z"/>
+        <circle cx="7.5" cy="9" r="1"/>
+        <circle cx="11" cy="6.5" r="1"/>
+        <circle cx="15" cy="7" r="1"/>
+      </svg>
+      <span>Dog Friendly</span>
+    </li>
+
+    <!-- Front Desk -->
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+      </svg>
+      <span>24h Front Desk</span>
+    </li>
+
+  </ul>
+</div>
+<section class="section why-section">
+  <div class="wrap why">
+  <div class="why-copy" appReveal>
+  <p class="eyebrow">Why choose Sportsman Inn</p>
+      <h2>More than just a place to sleep</h2>
+      <p>
+        A family-run, freshly renovated motel that keeps its old-school charm. Here for work,
+        fishing or a weekend away? We have the basics done well.
+      </p>
+      <ul class="ticks">
+        @for (w of why; track w) {
+          <li><app-icon name="check" /> {{ w }}</li>
+        }
+      </ul>
+      <a class="btn" routerLink="/amenities">Explore amenities</a>
+    </div>
+    <div class="collage" appReveal [delay]="150">
+      <img class="photo" [src]="photo.king" alt="Premium King Room" loading="lazy" />
+      <div class="card plan pad">
+        <h3>Plan your stay</h3>
+        <p>Free breakfast and parking included</p>
+        <a class="btn gold" [href]="site.booking" target="_blank" rel="noopener"
+          >Check availability</a
+        >
+      </div>
+    </div>
+    <aside class="card pad near" appReveal [delay]="250">
+      <p class="eyebrow">Explore</p>
+      <h3>Nearby attractions</h3>
+      <ul>
+        @for (n of nearby; track n.name) {
+          <li>
+            <span>{{ n.name }}</span><b>{{ n.miles }} mi</b>
+          </li>
+        }
+      </ul>
+      <a class="link" routerLink="/attractions">View all <app-icon name="arrow" /></a>
+    </aside>
+  </div>
+</section>
+
+<section class="section sand rooms-section">
+  <div class="wrap">
+   <div class="head rooms-head" appReveal>
+      <div>
+        <p class="eyebrow">Stay with us</p>
+        <h2>Our <em>Rooms</em></h2>
+        <p>Every room includes free Wi-Fi, a fridge and a microwave. No resort fees.</p>
+      </div>
+      <a class="link" routerLink="/rooms">View all rooms <app-icon name="arrow" /></a>
+    </div>
+    <div class="grid rooms">
+      @for (r of rooms; track r.slug; let i = $index) {
+        <app-room-card [room]="r" appReveal [delay]="i * 100" />
+      }
+    </div>
+  </div>
+</section>
+
+<ul class="perks">
+  <li class="wrap">
+    @for (p of perks; track p.title) {
+      <div>
+        <app-icon [name]="p.icon" />
+        <p>
+          <b>{{ p.title }}</b><span>{{ p.text }}</span>
+        </p>
+      </div>
+    }
+  </li>
+</ul>
+
+
+<section class="hotel-extras-section">
+  <div class="wrap hotel-extras-layout">
+
+    <!-- LEFT: CONTENT -->
+    <div class="hotel-extras-content" appReveal>
+      <p class="eyebrow">THE LITTLE EXTRAS</p>
+
+      <h2>
+        More comfort.
+        <em>More convenience.</em>
+      </h2>
+
+      <p class="hotel-extras-intro">
+        It's the thoughtful details that make a stay better.
+        Enjoy practical comforts and relaxing spaces throughout your visit.
+      </p>
+
+      <div class="hotel-extra-grid">
+        @for (e of extras; track e.title; let i = $index) {
+          <article class="hotel-extra-card" [style.--item]="i">
+            <div class="hotel-extra-icon">
+              <app-icon [name]="e.icon" />
+            </div>
+            <div>
+              <h3>{{ e.title }}</h3>
+              <p>{{ e.text }}</p>
+            </div>
+          </article>
+        }
+      </div>
+
+      <a class="btn hotel-extra-btn" routerLink="/amenities">
+        Explore all amenities
+        <app-icon name="arrow" />
+      </a>
+    </div>
+
+    <!-- RIGHT: PHOTO COLLAGE -->
+    <div class="hotel-extras-gallery" appReveal [delay]="180">
+
+      <div class="extras-main-photo">
+        <img
+          [src]="photo.lighthouse"
+          alt="Sportsman Inn property"
+          loading="lazy"
+        />
+
+        <div class="extras-photo-caption">
+          <span>YOUR HOME AWAY FROM HOME</span>
+          <h3>Relax. Explore. Enjoy.</h3>
+        </div>
+      </div>
+
+      <div class="extras-small-photo extras-boats">
+        <img
+          [src]="photo.boats"
+          alt="Fishing boats"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="extras-small-photo extras-picnic">
+        <img
+          [src]="photo.cornhole"
+          alt="Outdoor picnic and cornhole area"
+          loading="lazy"
+        />
+      </div>
+
+      <a class="extras-gallery-link" routerLink="/gallery">
+        <img
+          [src]="photo.patio"
+          alt="Covered outdoor patio"
+          loading="lazy"
+        />
+        <span>
+          <app-icon name="image" />
+          Explore our gallery
+          <app-icon name="arrow" />
+        </span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="section mist">
+  <div class="wrap split">
+    <div appReveal>
+      <p class="eyebrow">Accessible stays</p>
+      <h2>Comfort for <em>every guest</em></h2>
+      <p>
+        We offer ADA-compliant rooms and a wheelchair-accessible entry, and service animals are
+        welcome. TDD devices and vibration alarms are available on request.
+      </p>
+      <p>
+        <b>Need something specific?</b> Call before you arrive so we can confirm the room features
+        and get it ready.
+      </p>
+      <div class="btns">
+        <a class="btn" [href]="site.tel">Call us</a
+        ><a class="btn ghost" routerLink="/contact">Send a request</a>
+      </div>
+    </div>
+    <img class="photo" [src]="photo.queen" alt="Double queen guest room" loading="lazy" appReveal />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <img
+      class="photo"
+      [src]="photo.parking"
+      alt="Truck and boat parking"
+      loading="lazy"
+      appReveal
+    />
+    <div appReveal [delay]="150">
+      <p class="eyebrow">Groups & longer stays</p>
+      <h2>Fishing crew, work team or family reunion?</h2>
+      <p>
+        Ask about group rates for 10 or more guests and discounts for stays of 7 nights or more.
+      </p>
+      <div class="btns">
+        <a class="btn" routerLink="/contact">Request a quote</a
+        ><a class="btn ghost" routerLink="/rooms">Compare rooms</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sand">
+  <div class="wrap">
+    <div class="head" appReveal>
+      <div>
+        <p class="eyebrow">Things to do</p>
+        <h2>Explore <em>Plymouth</em> & beyond</h2>
+      </div>
+    </div>
+    <div class="grid">
+      @for (x of explore; track x.title; let i = $index) {
+        <a class="card explore" [routerLink]="x.link" appReveal [delay]="i * 120">
+          <img class="pic" [src]="x.src" [alt]="x.title" loading="lazy" />
+          <div class="pad">
+            <h3>{{ x.title }}</h3>
+            <ul>
+              @for (t of x.items; track t) {
+                <li>{{ t }}</li>
+              }
+            </ul>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section center">
+  <div class="wrap" appReveal>
+    <p class="eyebrow">Guest reviews</p>
+    <h2>What our guests say</h2>
+    @for (r of [current()]; track r.name) {
+      <figure>
+        <blockquote>“{{ r.text }}”</blockquote>
+        <figcaption>{{ r.name }} · {{ r.when }} · Google</figcaption>
+      </figure>
+    }
+    <ul class="ratings">
+      @for (r of ratings; track r.source) {
+        <li>
+          <b
+            >{{ r.score }}<small>/{{ r.outOf }}</small></b
+          >{{ r.source }}
+        </li>
+      }
+    </ul>
+    <a class="link" routerLink="/reviews">See all reviews <app-icon name="arrow" /></a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap center" appReveal>
+    <h2>Ready for your Plymouth stay?</h2>
+    <p>Free breakfast, Wi-Fi and parking come with your room.</p>
+    <div class="btns">
+      <a class="btn gold" [href]="site.booking" target="_blank" rel="noopener">Book your room</a
+      ><a class="btn ghost" [href]="site.tel">{{ site.phone }}</a>
+    </div>
+  </div>
+</section>

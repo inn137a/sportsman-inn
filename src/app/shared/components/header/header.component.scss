@@ -1,0 +1,310 @@
+:host {
+  display: contents;
+}
+
+/* ---------- Top strip ---------- */
+.top {
+  background: var(--navy);
+  color: #dce8ee;
+  font-size: 0.82rem;
+
+  .wrap {
+    display: flex;
+    gap: 1.6rem;
+    padding-block: 0.5rem;
+    align-items: center;
+  }
+
+  a,
+  span {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    color: inherit;
+  }
+
+  a {
+    transition: color 0.25s;
+  }
+
+  a:hover {
+    color: var(--gold);
+  }
+
+  span {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Header bar ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 88px; /* fixed height, so the page does not jump while the bar shrinks */
+  pointer-events: none;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 88px;
+  padding-inline: 0;
+  pointer-events: auto;
+  animation: drop 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  transition:
+    width 0.45s,
+    height 0.45s,
+    translate 0.45s,
+    padding 0.45s;
+
+  /* Background layer. It is separate so the mobile menu is not trapped inside the blur. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: -1;
+    background: #fff;
+    border: 1px solid transparent;
+    transition:
+      inset 0.45s,
+      border-radius 0.45s,
+      background 0.45s,
+      box-shadow 0.45s;
+  }
+}
+
+/* ---------- Glass effect after scrolling ---------- */
+.stuck .bar {
+  width: min(1240px, 100% - 1.5rem);
+  height: 68px;
+  translate: 0 10px;
+  padding-inline: 1.2rem;
+
+  &::before {
+    inset: 0;
+    border-radius: 99px;
+    border-color: #ffffffb3;
+    background: linear-gradient(135deg, #ffffffc7, #ffffff8f);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    box-shadow:
+      0 14px 40px #08243a33,
+      inset 0 1px 0 #fff;
+  }
+
+  .logo img {
+    height: 46px;
+  }
+
+  .progress {
+    opacity: 1;
+  }
+}
+
+.progress {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  margin-right: auto;
+
+  img {
+    display: block;
+    height: 62px;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
+    transition:
+      height 0.45s,
+      scale 0.3s;
+  }
+
+  &:hover img {
+    scale: 1.06;
+  }
+}
+
+/* ---------- Menu links ---------- */
+nav {
+  display: flex;
+  gap: 0.15rem;
+
+  a {
+    position: relative;
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 99px;
+    animation: drop 0.6s both;
+    animation-delay: calc(var(--i) * 60ms + 150ms);
+    transition:
+      background 0.3s,
+      color 0.3s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 0;
+      height: 3px;
+      border-radius: 9px;
+      background: var(--gold);
+      translate: -50% 0;
+      transition: width 0.3s;
+    }
+
+    &:hover {
+      background: #0f7c801a;
+      color: var(--teal);
+    }
+
+    &:hover::after {
+      width: 16px;
+    }
+
+    &.active {
+      background: var(--navy);
+      color: #fff;
+    }
+  }
+}
+
+/* ---------- Book button with moving shine ---------- */
+.book {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, #ffffffb3, transparent);
+    transform: skewX(-20deg);
+    animation: shine 3.5s ease-in-out infinite;
+  }
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0.3rem;
+  font-size: 1.7rem;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes shine {
+  0%,
+  60% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 1180px) {
+  .burger {
+    display: flex;
+  }
+
+  nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    max-height: 70vh;
+    overflow: auto;
+    padding: 0.75rem;
+    background: #fffffffa;
+    border-radius: 22px;
+    box-shadow: 0 24px 50px #08243a40;
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 -14px;
+    scale: 0.97;
+    transition: 0.3s;
+
+    &.open {
+      visibility: visible;
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+
+    a {
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      animation: none;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &.open a {
+      animation: drop 0.4s both;
+      animation-delay: calc(var(--i) * 40ms);
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .hide-s,
+  .hide-m {
+    display: none !important;
+  }
+
+  .top .wrap {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 960px) {
+  .hide-m {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .book {
+    padding: 0.6rem 0.9rem;
+  }
+
+  .logo img {
+    height: 46px;
+    max-width: 110px;
+  }
+
+  .stuck .bar {
+    padding-inline: 0.8rem;
+  }
+}

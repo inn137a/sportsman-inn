@@ -1,0 +1,72 @@
+<footer>
+  <div class="wrap cols">
+    <div>
+      <img [src]="site.logo" [alt]="site.name" />
+      <p>
+        Clean, comfortable and honestly priced rooms in Plymouth, North Carolina, minutes from the
+        Roanoke River.
+      </p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <ul class="two">
+        @for (n of nav; track n.path) {
+          <li>
+            <a [routerLink]="n.path">{{ n.label }}</a>
+          </li>
+        }
+        <li><a routerLink="/reviews">Reviews</a></li>
+        <li><a routerLink="/faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>
+          <a [href]="site.tel"><app-icon name="phone" /> {{ site.phone }}</a>
+        </li>
+        <li>
+          <a [href]="'mailto:' + site.email"><app-icon name="mail" /> {{ site.email }}</a>
+        </li>
+        <li>
+          <a [href]="site.directions" target="_blank" rel="noopener"
+            ><app-icon name="pin" /> {{ site.street }}, {{ site.city }}</a
+          >
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h4>Your stay</h4>
+      <dl>
+        <div>
+          <dt>Check-in</dt>
+          <dd>{{ site.checkIn }}</dd>
+        </div>
+        <div>
+          <dt>Check-out</dt>
+          <dd>{{ site.checkOut }}</dd>
+        </div>
+        <div>
+          <dt>Breakfast</dt>
+          <dd>6:30–9:30 AM</dd>
+        </div>
+        <div>
+          <dt>Parking</dt>
+          <dd>Free, on-site</dd>
+        </div>
+        <div>
+          <dt>Dogs</dt>
+          <dd>Welcome, fee applies</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© {{ year }} {{ site.name }}. All rights reserved.</span>
+    <span>
+      @for (p of site.policies; track p.url) {
+        <a [href]="p.url" target="_blank" rel="noopener">{{ p.label }}</a>
+      }
+    </span>
+  </div>
+</footer>

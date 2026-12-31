@@ -1,0 +1,44 @@
+<app-page-hero
+  eyebrow="Gallery"
+  title="See for yourself"
+  text="A visual tour of the property and rooms."
+  [image]="image"
+/>
+<section class="section">
+  <div class="wrap">
+    <div class="filters">
+      @for (c of cats; track c) {
+        <button [attr.aria-pressed]="cat() === c" (click)="cat.set(c)">{{ c }}</button>
+      }
+    </div>
+    <div class="tiles">
+      @for (g of shown(); track g.src; let i = $index) {
+        <button
+          class="tile"
+          (click)="open.set(i)"
+          appReveal
+          [delay]="(i % 4) * 70"
+          [attr.aria-label]="'Open ' + g.cat + ' photo ' + (i + 1)"
+        >
+          <img [src]="g.src" [alt]="g.cat + ' photo ' + (i + 1)" loading="lazy" />
+        </button>
+      }
+    </div>
+  </div>
+</section>
+@if (open() !== null) {
+  <div
+    class="box"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo viewer"
+    (click)="open.set(null)"
+  >
+    <img [src]="shown()[open()!].src" alt="Enlarged photo" (click)="$event.stopPropagation()" />
+    <button class="x" aria-label="Close"><app-icon name="close" /></button>
+    <button class="p" (click)="move(-1, $event)" aria-label="Previous">
+      <app-icon name="left" />
+    </button>
+    <button class="n" (click)="move(1, $event)" aria-label="Next"><app-icon name="right" /></button>
+  </div>
+}

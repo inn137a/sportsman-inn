@@ -1,0 +1,157 @@
+
+<app-page-hero
+  [eyebrow]="eyebrow()"
+  [title]="title()"
+  [text]="text()"
+  [image]="image()"
+/>
+
+<section class="place-section">
+  <div class="wrap">
+
+    <!-- CENTERED HEADING -->
+<div class="place-heading" appReveal>
+  <span class="section-eyebrow">
+    {{ variant() === 'attractions'
+      ? 'EXPLORE · DISCOVER · EXPERIENCE'
+      : 'SAVOUR THE LOCAL FLAVOURS' }}
+  </span>
+
+  <h2>
+    {{ variant() === 'attractions'
+      ? 'Find Your Next Adventure'
+      : 'Discover Your Next Favourite Table' }}
+  </h2>
+
+  <p>
+    {{ variant() === 'attractions'
+      ? 'Explore local heritage, peaceful nature escapes and memorable destinations around Plymouth.'
+      : 'Explore nearby restaurants, local flavours and inviting places to enjoy a great meal.' }}
+  </p>
+
+  <span class="place-count">
+    {{ shown().length }}
+    {{ variant() === 'attractions'
+      ? 'Attractions'
+      : (shown().length === 1 ? 'Place' : 'Places') }}
+  </span>
+</div>
+    <!-- CATEGORY FILTERS -->
+    <div class="filters" aria-label="Filter places by category">
+      @for (c of cats(); track c) {
+        <button
+          type="button"
+          [class.active]="cat() === c"
+          [attr.aria-pressed]="cat() === c"
+          (click)="cat.set(c)"
+        >
+          {{ c }}
+        </button>
+      }
+    </div>
+
+    <!-- PLACES GRID -->
+    @if (shown().length) {
+      <div class="grid">
+        @for (p of shown(); track p.name; let i = $index) {
+          <article class="place-card" appReveal [delay]="(i % 4) * 90">
+
+            <div class="place-image">
+
+              <!-- CLICK TO PREVIEW -->
+              <button
+                class="photo-trigger"
+                type="button"
+                (click)="openPreview(p)"
+                [attr.aria-label]="'Preview photo of ' + p.name"
+              >
+                <img [src]="p.src" [alt]="p.name" loading="lazy" />
+                <span class="preview-hint">
+                  <app-icon name="plus" />
+                  View Photo
+                </span>
+              </button>
+
+              <span class="distance">{{ p.miles }} mi away</span>
+            </div>
+
+            <div class="place-content">
+
+              <div class="place-tags">
+                <span class="food-tag">{{ p.food ?? p.cat }}</span>
+                <span class="category-tag">{{ p.cat }}</span>
+              </div>
+
+              <h3>{{ p.name }}</h3>
+
+              @if (p.address) {
+                <p class="place-address">{{ p.address }}</p>
+              }
+
+              <div class="place-footer">
+                @if (p.phone) {
+                  <a class="phone-link" [href]="'tel:' + p.phone">
+                    <span class="phone-icon">☎</span>
+                    {{ p.phone }}
+                  </a>
+                } @else {
+                  <span class="phone-placeholder">Contact details unavailable</span>
+                }
+
+                <a
+                  class="directions-link"
+                  [href]="link(p)"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Directions
+                  <app-icon name="arrow" />
+                </a>
+              </div>
+            </div>
+
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <div class="empty-icon">⌕</div>
+        <h3>No places found</h3>
+        <p>There are no places listed in this category yet.</p>
+        <button type="button" (click)="cat.set('All')">
+          View all places
+        </button>
+      </div>
+    }
+
+    <div class="place-note">
+      <span class="note-mark">i</span>
+      <p>
+        Distances are approximate and measured from the inn.
+        Please contact individual businesses to confirm opening hours and availability.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FULLSCREEN PHOTO PREVIEW -->
+@if (preview(); as p) {
+  <div class="place-lightbox" (click)="closePreview()">
+
+    <button
+      class="lightbox-close"
+      type="button"
+      aria-label="Close preview"
+      (click)="closePreview()"
+    >
+      &times;
+    </button>
+
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <img [src]="p.src" [alt]="p.name" />
+      <span class="lightbox-caption">{{ p.name }}</span>
+    </div>
+
+  </div>
+}

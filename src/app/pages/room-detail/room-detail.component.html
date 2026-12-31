@@ -1,0 +1,345 @@
+@if (room(); as r) {
+  <main class="room-details-page">
+
+    <!-- BREADCRUMB -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <a routerLink="/rooms">Rooms</a>
+      <span>/</span>
+      <span class="current">{{ r.name }}</span>
+    </nav>
+
+    <!-- ROOM INTRODUCTION -->
+    <section class="details-header">
+
+      <div class="details-heading">
+        <span class="eyebrow">SPORTSMAN INN · ACCOMMODATIONS</span>
+
+        <span class="room-category">{{ r.tag }}</span>
+
+        <h1>{{ r.name }}</h1>
+
+        <p>{{ r.blurb }}</p>
+
+        <div class="room-highlights">
+          <div class="highlight">
+            <span class="highlight-icon">
+              <app-icon name="users" />
+            </span>
+            <span>
+              <strong>{{ r.sleeps }} Guests</strong>
+              <small>Maximum occupancy</small>
+            </span>
+          </div>
+
+          <div class="highlight">
+            <span class="highlight-icon">
+              <app-icon name="bed" />
+            </span>
+            <span>
+              <strong>{{ r.beds }} {{ r.beds > 1 ? 'Beds' : 'Bed' }}</strong>
+              <small>Sleeping arrangement</small>
+            </span>
+          </div>
+
+          <div class="highlight">
+            <span class="highlight-icon">
+              <app-icon name="wifi" />
+            </span>
+            <span>
+              <strong>Free Wi-Fi</strong>
+              <small>Stay connected</small>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <a
+        class="booking-btn header-booking"
+        [href]="site.booking"
+        target="_blank"
+        rel="noopener"
+      >
+        Check Availability
+        <app-icon name="arrow" />
+      </a>
+
+    </section>
+
+    <!-- PHOTO GALLERY -->
+ <!-- IMAGE GALLERY -->
+<section class="details-gallery">
+
+  <div class="main-photo" (click)="openLightbox(active())">
+    <img [src]="active()" [alt]="r.name" />
+    <span class="photo-zoom">
+      <app-icon name="plus" /> View Photo
+    </span>
+  </div>
+
+  <div class="thumbnail-list">
+    @for (photo of r.photos; track photo; let i = $index) {
+      <button
+        type="button"
+        class="thumbnail"
+        [class.selected]="active() === photo"
+        (click)="selectImage(photo)"
+        [attr.aria-label]="'View room photo ' + (i + 1)"
+      >
+        <img [src]="photo" [alt]="r.name + ' photo ' + (i + 1)" />
+        <span class="thumbnail-overlay">{{ i + 1 }}</span>
+      </button>
+    }
+  </div>
+
+</section>
+
+    <!-- ROOM DETAILS AND BOOKING -->
+    <section class="details-content">
+
+      <div class="details-main">
+
+        <!-- OVERVIEW -->
+        <div class="content-block overview-block">
+          <span class="section-label">ROOM OVERVIEW</span>
+          <h2>Comfort for a relaxing stay.</h2>
+
+          <p class="overview-description">
+            Settle into a comfortable space designed to make your visit
+            convenient and relaxing. With thoughtfully arranged
+            accommodations and essential in-room features, this room
+            provides a welcoming place to unwind after a day of travel
+            or exploring the area.
+          </p>
+
+          <div class="overview-facts">
+
+            <div class="fact-item">
+              <span class="fact-icon">
+                <app-icon name="users" />
+              </span>
+              <div>
+                <small>GUEST CAPACITY</small>
+                <strong>Up to {{ r.sleeps }} guests</strong>
+              </div>
+            </div>
+
+            <div class="fact-item">
+              <span class="fact-icon">
+                <app-icon name="bed" />
+              </span>
+              <div>
+                <small>BED CONFIGURATION</small>
+                <strong>{{ r.beds }} {{ r.beds > 1 ? 'Beds' : 'Bed' }}</strong>
+              </div>
+            </div>
+
+            <div class="fact-item">
+              <span class="fact-icon">
+                <app-icon name="wifi" />
+              </span>
+              <div>
+                <small>CONNECTIVITY</small>
+                <strong>Complimentary Wi-Fi</strong>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- AMENITIES -->
+        <div class="content-block amenities-block">
+
+          <div class="amenities-heading">
+            <div>
+              <span class="section-label">IN-ROOM FEATURES</span>
+              <h2>Everything you need</h2>
+              <p>Enjoy convenient essentials during your stay.</p>
+            </div>
+
+            <span class="amenities-count">
+              {{ features.length }} Features
+            </span>
+          </div>
+
+          <div class="amenities-grid">
+
+            @for (feature of features; track feature; let i = $index) {
+              <div class="amenity">
+
+                <span class="amenity-icon">
+                  @switch (feature) {
+                    @case ('Free Wi-Fi') {
+                      <app-icon name="wifi" />
+                    }
+                    @case ('Air Conditioning') {
+                      <app-icon name="snowflake" />
+                    }
+                    @case ('Flat-Screen TV') {
+                      <app-icon name="tv" />
+                    }
+                    @case ('Refrigerator') {
+                      <app-icon name="check" />
+                    }
+                    @case ('Private Bathroom') {
+                      <app-icon name="check" />
+                    }
+                    @default {
+                      <app-icon name="check" />
+                    }
+                  }
+                </span>
+
+                <span>{{ feature }}</span>
+
+                <app-icon class="amenity-check" name="check" />
+
+              </div>
+            }
+
+          </div>
+        </div>
+
+        <!-- STAY INFORMATION -->
+        <div class="guest-note">
+          <span class="note-icon">
+            <app-icon name="info" />
+          </span>
+
+          <div>
+            <h3>Planning your stay?</h3>
+            <p>
+              Room rates and availability may vary depending on your
+              travel dates. Contact our team if you need assistance
+              choosing the right accommodation.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOOKING SIDEBAR -->
+      <aside class="booking-card">
+
+        <div class="booking-card-top">
+          <span class="booking-label">PLAN YOUR STAY</span>
+          <span class="booking-mark">
+            <app-icon name="bed" />
+          </span>
+        </div>
+
+        <h3>Make yourself at home.</h3>
+
+        <p class="booking-description">
+          Ready to experience a comfortable stay? Check availability
+          and plan your visit.
+        </p>
+
+        <div class="booking-room">
+          <span class="booking-room-label">SELECTED ACCOMMODATION</span>
+          <strong>{{ r.name }}</strong>
+        </div>
+
+        <div class="booking-info">
+          <div>
+            <app-icon name="users" />
+            <span>Up to {{ r.sleeps }} guests</span>
+          </div>
+
+          <div>
+            <app-icon name="bed" />
+            <span>{{ r.beds }} {{ r.beds > 1 ? 'beds' : 'bed' }}</span>
+          </div>
+
+          <div>
+            <app-icon name="wifi" />
+            <span>Free Wi-Fi</span>
+          </div>
+        </div>
+
+        <a
+          class="booking-btn full"
+          [href]="site.booking"
+          target="_blank"
+          rel="noopener"
+        >
+          Check Availability
+          <app-icon name="arrow" />
+        </a>
+
+        <div class="booking-divider">
+          <span>NEED ASSISTANCE?</span>
+        </div>
+
+        <a class="call-link" [href]="site.tel">
+          <app-icon name="phone" />
+          {{ site.phone }}
+        </a>
+
+        <a routerLink="/rooms" class="back-link">
+          <app-icon name="left" />
+          Explore all rooms
+        </a>
+
+      </aside>
+
+    </section>
+
+    <!-- OTHER ROOMS CTA -->
+    <section class="explore-rooms">
+      <div>
+        <span class="section-label">MORE ACCOMMODATIONS</span>
+        <h2>Looking for another room?</h2>
+        <p>Explore our other room options to find the right fit for your stay.</p>
+      </div>
+
+      <a routerLink="/rooms" class="explore-btn">
+        View All Rooms
+        <app-icon name="arrow" />
+      </a>
+    </section>
+
+    <!-- FULLSCREEN GALLERY -->
+    @if (lightboxOpen()) {
+      <div class="details-lightbox" (click)="closeLightbox()">
+
+        <button
+          class="lightbox-close"
+          (click)="closeLightbox()"
+          aria-label="Close image"
+        >
+          &times;
+        </button>
+
+        <button
+          class="lightbox-arrow previous"
+          (click)="$event.stopPropagation(); moveLightbox(-1)"
+          aria-label="Previous image"
+        >
+          <app-icon name="left" />
+        </button>
+
+        <img
+          [src]="active()"
+          [alt]="r.name"
+          (click)="$event.stopPropagation()"
+        />
+
+        <button
+          class="lightbox-arrow next"
+          (click)="$event.stopPropagation(); moveLightbox(1)"
+          aria-label="Next image"
+        >
+          <app-icon name="right" />
+        </button>
+
+        <span class="lightbox-counter">
+          {{ r.photos.indexOf(active()) + 1 }} / {{ r.photos.length }}
+        </span>
+
+      </div>
+    }
+
+  </main>
+}

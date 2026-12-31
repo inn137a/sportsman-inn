@@ -1,0 +1,119 @@
+<main class="amenities-page">
+
+  <app-page-hero
+    eyebrow="SPORTSMAN INN"
+    title="Little Things That Matter"
+    text="Enjoy thoughtful amenities designed to make every stay comfortable."
+[image]="photo.exterior"
+  />
+
+  <!-- PROPERTY AMENITIES -->
+  <section class="amenities-section">
+    <div class="amenities-wrap">
+
+      <div class="amenities-heading" appReveal>
+        <span class="section-eyebrow">MADE FOR YOUR COMFORT</span>
+        <h2>Enjoy the Little Extras</h2>
+        <p>
+          From convenient essentials to relaxing outdoor spaces,
+          everything is here to make your stay better.
+        </p>
+      </div>
+
+      <div class="amenities-grid">
+        @for (a of items; track a.title; let i = $index) {
+          <article
+            class="amenity-card"
+            appReveal
+            [delay]="(i % 4) * 70"
+          >
+            <button
+              class="amenity-image-button"
+              type="button"
+              [attr.aria-label]="'View ' + a.title + ' image'"
+              (click)="openImage(a.src, a.title)"
+            >
+              <img
+                [src]="a.src"
+                [alt]="a.title"
+                loading="lazy"
+              />
+
+              <span class="image-zoom">
+                <app-icon name="maximize" />
+              </span>
+            </button>
+
+            <div class="amenity-card-content">
+              <span class="amenity-number">
+                {{ (i + 1).toString().padStart(2, '0') }}
+              </span>
+              <h3>{{ a.title }}</h3>
+              <span class="amenity-line"></span>
+            </div>
+          </article>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ROOM AMENITIES -->
+  <section class="room-amenities-section">
+    <div class="room-amenities-wrap">
+
+      <div class="amenities-heading" appReveal>
+        <span class="section-eyebrow">INSIDE YOUR ROOM</span>
+        <h2>Comfort Comes Standard</h2>
+        <p>
+          Essential comforts and conveniences to help you
+          feel right at home.
+        </p>
+      </div>
+
+      <div class="room-features-grid">
+        @for (f of room; track f; let i = $index) {
+          <div
+            class="room-feature"
+            appReveal
+            [delay]="(i % 3) * 70"
+          >
+            <span class="feature-check">
+              <app-icon name="check" />
+            </span>
+            <span>{{ f }}</span>
+          </div>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IMAGE LIGHTBOX -->
+  @if (selectedImage) {
+    <div
+      class="amenity-lightbox"
+      (click)="closeImage()"
+      (keydown.escape)="closeImage()"
+      tabindex="0"
+    >
+     <button
+  class="lightbox-close"
+  type="button"
+  aria-label="Close image"
+  (click)="closeImage(); $event.stopPropagation()"
+>
+  <span class="close-symbol">&times;</span>
+</button>
+
+      <div
+        class="lightbox-content"
+        (click)="$event.stopPropagation()"
+      >
+        <img [src]="selectedImage" [alt]="selectedTitle" />
+        <p>{{ selectedTitle }}</p>
+      </div>
+    </div>
+  }
+
+</main>

@@ -1,0 +1,483 @@
+/* PAGE */
+.amenities-page {
+  overflow: hidden;
+  background: #fff;
+}
+
+/* PROPERTY SECTION */
+.amenities-section {
+  padding: 55px 0 60px;
+}
+
+.amenities-wrap,
+.room-amenities-wrap {
+  width: calc(100% - 64px);
+  max-width: 1800px;
+  margin-inline: auto;
+}
+
+/* CENTERED HEADINGS */
+.amenities-heading {
+  max-width: 680px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #b58b48;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.amenities-heading h2 {
+  margin: 0 0 10px;
+  color: #14213d;
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 3.5vw, 39px);
+  line-height: 1.15;
+}
+
+.amenities-heading p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #747b88;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* AMENITY GRID */
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 26px);
+}
+
+@media (min-width: 1500px) {
+  .amenities-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+  }
+
+  .amenity-image-button {
+    height: clamp(230px, 17vw, 310px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .amenities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .amenities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .amenities-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* CLICKABLE IMAGE */
+.amenity-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 230px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #eee;
+  cursor: zoom-in;
+}
+
+.amenity-image-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.amenity-card:hover .amenity-image-button img {
+  transform: scale(1.07);
+}
+
+.image-zoom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(20, 33, 61, 0.25);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-zoom app-icon {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: 28px;
+}
+
+.amenity-card:hover .image-zoom,
+.amenity-image-button:focus-visible .image-zoom {
+  opacity: 1;
+}
+
+/* CARD CONTENT */
+.amenity-card-content {
+  position: relative;
+  padding: 17px 18px 20px;
+}
+
+.amenity-number {
+  color: #bd985b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.amenity-card-content h3 {
+  margin: 5px 0 9px;
+  color: #14213d;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.amenity-line {
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: #c69b55;
+  transition: width 0.35s ease;
+}
+
+.amenity-card:hover .amenity-line {
+  width: 55px;
+}
+
+/* ROOM AMENITIES */
+/* COMFORT COMES STANDARD - HIGHLIGHT SECTION */
+.room-amenities-section {
+  position: relative;
+  overflow: hidden;
+  padding: 75px 0 80px;
+  background:
+    radial-gradient(circle at 10% 15%, #0f7c8033, transparent 32%),
+    radial-gradient(circle at 90% 85%, #f5b82e18, transparent 30%),
+    #0b2d45;
+}
+
+/* SECTION HEADING */
+.room-amenities-section .amenities-heading {
+  max-width: 720px;
+  margin: 0 auto 42px;
+}
+
+.room-amenities-section .section-eyebrow {
+  color: #f5b82e;
+}
+
+.room-amenities-section .amenities-heading h2 {
+  color: #fff;
+}
+
+.room-amenities-section .amenities-heading p {
+  color: #c5d5df;
+}
+
+/* FEATURE GRID */
+.room-features-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* FEATURE CARDS */
+.room-feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 90px;
+  padding: 18px;
+  color: #fff;
+  background: linear-gradient(145deg, #ffffff14, #ffffff08);
+  border: 1px solid #ffffff24;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 650;
+  box-shadow: 0 10px 30px #00000012;
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* GOLD CHECK ICON */
+.feature-check {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: #0b2d45;
+  background: #f5b82e;
+  border-radius: 11px;
+  font-size: 17px;
+  transition:
+    transform 0.35s ease,
+    border-radius 0.35s ease;
+}
+
+/* HOVER */
+.room-feature:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(145deg, #0f7c80, #10546a);
+  border-color: #f5b82e;
+  box-shadow: 0 18px 35px #00000030;
+}
+
+.room-feature:hover .feature-check {
+  transform: rotate(-8deg) scale(1.08);
+  border-radius: 50%;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .room-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .room-amenities-section {
+    padding: 48px 0;
+  }
+
+  .room-amenities-section .amenities-heading {
+    margin-bottom: 28px;
+  }
+
+  .room-features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .room-feature {
+    min-height: 75px;
+    padding: 14px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .room-feature,
+  .feature-check {
+    transition: none;
+  }
+}
+/* LIGHTBOX */
+.amenity-lightbox {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background: rgba(8, 15, 31, 0.94);
+  animation: lightboxFade 0.25s ease;
+}
+
+.lightbox-content {
+  max-width: min(950px, 95vw);
+  text-align: center;
+  animation: imageZoomIn 0.3s ease;
+}
+
+.lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  margin: auto;
+  object-fit: contain;
+  border-radius: 7px;
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-content p {
+  margin: 13px 0 0;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 25px;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.lightbox-close:hover {
+  background: #c69b55;
+  transform: rotate(90deg);
+}
+
+/* ANIMATIONS */
+@keyframes lightboxFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes imageZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .amenities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+     gap: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .amenities-section {
+    padding: 38px 0 42px;
+  }
+
+  .room-amenities-section {
+    padding: 38px 0 42px;
+  }
+
+  .amenities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .amenity-image-button {
+    height: 210px;
+  }
+
+  .amenity-card-content {
+    padding: 11px 12px 13px;
+  }
+
+  .amenity-card-content h3 {
+    font-size: 13px;
+  }
+
+  .room-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .room-feature {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .amenities-wrap,
+  .room-amenities-wrap {
+    width: calc(100% - 28px);
+  }
+
+  .amenities-grid {
+    gap: 9px;
+  }
+
+  .amenity-image-button {
+    height: 130px;
+  }
+
+  .room-features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amenity-lightbox {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amenity-card,
+  .amenity-image-button img,
+  .room-feature,
+  .image-zoom {
+    transition: none;
+  }
+
+  .amenity-lightbox,
+  .lightbox-content {
+    animation: none;
+  }
+}
+
+
+.amenity-image-button:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 3px solid #c69b55;
+  outline-offset: 3px;
+}
+
+.lightbox-close {
+  display: grid;
+  place-items: center;
+}
+
+.close-symbol {
+  color: #fff;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.lightbox-close:hover .close-symbol {
+  color: #14213d;
+}
+
+
+@media (max-width: 600px) {
+  .amenities-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .amenity-image-button {
+    height: 220px;
+  }
+}
+

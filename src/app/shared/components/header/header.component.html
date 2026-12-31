@@ -1,0 +1,46 @@
+<div class="top">
+  <div class="wrap">
+    <a [href]="site.tel"><app-icon name="phone" /> {{ site.phone }}</a>
+    <a class="hide-s" [href]="site.directions" target="_blank" rel="noopener">
+      <app-icon name="pin" /> {{ site.street }}, {{ site.city }}
+    </a>
+    <span class="hide-m">
+      <app-icon name="clock" /> Check-in {{ site.checkIn }} | Check-out {{ site.checkOut }}
+    </span>
+  </div>
+</div>
+
+<header [class.stuck]="stuck()">
+  <div class="wrap bar">
+    <a routerLink="/" class="logo" (click)="open.set(false)">
+      <img [src]="site.logo" [alt]="site.name" />
+    </a>
+
+    <nav id="main-nav" [class.open]="open()" aria-label="Main">
+      @for (n of nav; track n.path; let i = $index) {
+        <a
+          [routerLink]="n.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: n.path === '/' }"
+          [style.--i]="i"
+          (click)="open.set(false)"
+          >{{ n.label }}</a
+        >
+      }
+    </nav>
+
+    <a class="btn gold book" [href]="site.booking" target="_blank" rel="noopener">Book Now</a>
+
+    <button
+      class="burger"
+      (click)="open.set(!open())"
+      [attr.aria-expanded]="open()"
+      aria-controls="main-nav"
+      aria-label="Menu"
+    >
+      <app-icon [name]="open() ? 'close' : 'menu'" />
+    </button>
+
+    <span class="progress" [style.scale]="progress() + ' 1'" aria-hidden="true"></span>
+  </div>
+</header>
