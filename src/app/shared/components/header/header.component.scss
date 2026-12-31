@@ -219,6 +219,7 @@ nav {
   position: relative;
   overflow: hidden;
   border-radius: 9px;
+  border-color: #0b2d45;
   box-shadow: 0 5px 16px rgba(245, 184, 46, .2);
   transition:
     transform .3s cubic-bezier(.2, .8, .2, 1),
@@ -244,6 +245,7 @@ nav {
     filter: saturate(1.08);
     background-color: #114366;
     color: #e3ebed;
+    border-color: #f5b82e;
   }
 
   &:hover::before {
