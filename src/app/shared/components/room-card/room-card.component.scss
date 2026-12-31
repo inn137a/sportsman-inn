@@ -35,7 +35,6 @@
   overflow: hidden;
   background: #e8f1f4;
 }
-
 .room-image img {
   position: absolute;
   inset: 0;
@@ -43,6 +42,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
+  pointer-events: none;
   transform: scale(1);
   cursor: zoom-in;
   transition:
@@ -52,6 +52,7 @@
 
 .room-image img.active {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .room-card:hover .room-image img.active {
