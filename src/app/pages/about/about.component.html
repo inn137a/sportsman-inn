@@ -1,5 +1,4 @@
-
-<main class="about-page">
+<div class="about-page">
 
   <!-- HERO -->
   <app-page-hero
@@ -10,11 +9,11 @@
   />
 
   <!-- INTRODUCTION -->
-  <section class="about-intro">
-    <div class="about-container intro-grid">
+  <section class="section sand">
+    <div class="wrap split">
 
       <div class="intro-copy" appReveal>
-        <span class="section-eyebrow">WELCOME TO PLYMOUTH</span>
+        <span class="eyebrow">WELCOME TO PLYMOUTH</span>
 
         <h2>
           Discover the
@@ -42,6 +41,7 @@
 
       <div class="intro-visual" appReveal>
         <img
+          class="photo"
           [src]="photo.exterior"
           alt="Sportsman Inn in Plymouth, North Carolina"
           loading="lazy"
@@ -58,10 +58,10 @@
   </section>
 
   <!-- STORY SECTIONS -->
-  <section class="about-stories">
+  <section class="section about-stories">
 
-    <div class="stories-heading" appReveal>
-      <span class="section-eyebrow">THE SPORTSMAN INN EXPERIENCE</span>
+    <div class="wrap stories-heading center" appReveal>
+      <span class="eyebrow">THE SPORTSMAN INN EXPERIENCE</span>
       <h2>A stay shaped by <span>comfort and adventure.</span></h2>
       <p>
         From a refreshed classic motel to the outdoor adventures
@@ -69,58 +69,43 @@
       </p>
     </div>
 
-    @for (s of sections; track s.number; let i = $index; let odd = $odd) {
-      <article class="story-row" [class.story-reverse]="odd">
+    <div class="wrap story-grid">
+      @for (s of sections; track s.number; let i = $index) {
+        <article class="card story-card" appReveal [delay]="i * 100">
+          <div class="story-photo">
+            <img class="pic" [src]="s.image" [alt]="s.alt" loading="lazy" />
+            <span class="photo-number">{{ s.number }}</span>
+          </div>
 
-        <div class="story-photo" appReveal [delay]="i * 100">
-          <img
-            [src]="s.image"
-            [alt]="s.alt"
-            loading="lazy"
-          />
+          <div class="pad story-body">
+            <span class="eyebrow">{{ s.eyebrow }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+            <p>{{ s.detail }}</p>
 
-          <span class="photo-number">{{ s.number }}</span>
-        </div>
-
-        <div class="story-copy" appReveal [delay]="i * 100">
-          <span class="story-number">{{ s.number }} / 03</span>
-          <span class="section-eyebrow">{{ s.eyebrow }}</span>
-
-          <h2>{{ s.title }}</h2>
-
-          <p>{{ s.text }}</p>
-          <p class="story-detail">{{ s.detail }}</p>
-
-          @if (s.number === '01') {
-            <a routerLink="/rooms" class="story-link">
-              Explore Our Rooms <span>↗</span>
-            </a>
-          }
-
-          @if (s.number === '02') {
-            <a routerLink="/amenities" class="story-link">
-              Discover Our Amenities <span>↗</span>
-            </a>
-          }
-
-          @if (s.number === '03') {
-            <a routerLink="/attractions" class="story-link">
-              Explore Local Attractions <span>↗</span>
-            </a>
-          }
-        </div>
-
-      </article>
-    }
+            @if (s.number === '01') {
+              <a routerLink="/rooms" class="btn">Explore Our Rooms <span>↗</span></a>
+            }
+            @if (s.number === '02') {
+              <a routerLink="/amenities" class="btn">Discover Our Amenities <span>↗</span></a>
+            }
+            @if (s.number === '03') {
+              <a routerLink="/attractions" class="btn">Explore Local Attractions <span>↗</span></a>
+            }
+          </div>
+        </article>
+      }
+    </div>
 
   </section>
 
   <!-- HOSPITALITY -->
-  <section class="hospitality-section">
-    <div class="about-container hospitality-grid">
+  <section class="section sand">
+    <div class="wrap split">
 
       <div class="hospitality-image" appReveal>
         <img
+          class="photo"
           [src]="photo.patio"
           alt="A welcoming outdoor space at Sportsman Inn"
           loading="lazy"
@@ -128,7 +113,7 @@
       </div>
 
       <div class="hospitality-copy" appReveal>
-        <span class="section-eyebrow">THE WARMTH OF SMALL-TOWN HOSPITALITY</span>
+        <span class="eyebrow">THE WARMTH OF SMALL-TOWN HOSPITALITY</span>
 
         <h2>
           More than a place to sleep.
@@ -147,7 +132,7 @@
           spots of the season.
         </p>
 
-        <a routerLink="/contact" class="story-link">
+        <a routerLink="/contact" class="btn">
           Get In Touch <span>↗</span>
         </a>
       </div>
@@ -156,12 +141,10 @@
   </section>
 
   <!-- BOOKING CTA -->
-  <section class="about-booking">
-    <div class="booking-decoration decoration-left"></div>
-    <div class="booking-decoration decoration-right"></div>
+  <section class="section about-booking center">
 
-    <div class="booking-content" appReveal>
-      <span class="section-eyebrow">YOUR PLYMOUTH GETAWAY STARTS HERE</span>
+    <div class="wrap booking-content" appReveal>
+      <span class="eyebrow">YOUR PLYMOUTH GETAWAY STARTS HERE</span>
 
       <h2>
         Experience the charm.
@@ -173,21 +156,21 @@
         We look forward to welcoming you.
       </p>
 
-      <div class="booking-actions">
+      <div class="btns">
         <a
           [href]="bookingUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="booking-button"
+          class="btn gold"
         >
           Book Your Stay <span>→</span>
         </a>
 
-        <a routerLink="/rooms" class="booking-secondary">
+        <a routerLink="/rooms" class="btn ghost">
           Explore Rooms
         </a>
       </div>
     </div>
   </section>
 
-</main>
+</div>
