@@ -14,14 +14,7 @@
    Sportsman Inn
 ========================================= */
 
-/* =========================================
-   SPORTSMAN INN - HIGH CONTRAST
-========================================= */
 
-/* General text contrast */
-/* =========================================
-   ACCESSIBILITY — HIGH CONTRAST
-========================================= */
 
 html.a11y-high-contrast {
   body {
@@ -92,7 +85,7 @@ html.a11y-high-contrast {
 
   /* Header and footer */
   body app-header,
-  
+
   body app-footer {
     color: #ffffff !important;
   }
@@ -171,7 +164,7 @@ html.a11y-text-spacing body h4 {
 /* LINE HEIGHT */
 html.a11y-line-height body p,
 html.a11y-line-height body li {
-  line-height: 1.8 !important;
+  line-height: 2 !important;
 }
 
 /* FONT OPTIONS */
@@ -660,3 +653,4 @@ html.a11y-dark-mode {
     color: #ffffff !important;
   }
 }
+
