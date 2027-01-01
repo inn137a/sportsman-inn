@@ -312,6 +312,7 @@ toggleDarkMode() {
   }
 
   resetAll() {
+    
     this.stopSpeaking();
 
     this.textSize.set(100);
