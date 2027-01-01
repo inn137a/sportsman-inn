@@ -94,16 +94,27 @@ export class Accessibility {
   }
 
   // VISUAL SETTINGS
-  toggleContrast() {
-    this.highContrast.update(value => !value);
-    this.applySettings();
+toggleContrast() {
+  this.highContrast.update(value => !value);
+
+  if (this.highContrast()) {
+    this.darkMode.set(false);
+    this.invertColors.set(false);
   }
 
-  toggleDarkMode() {
-    this.darkMode.update(value => !value);
-    this.applySettings();
+  this.applySettings();
+}
+
+toggleDarkMode() {
+  this.darkMode.update(value => !value);
+
+  if (this.darkMode()) {
+    this.highContrast.set(false);
+    this.invertColors.set(false);
   }
 
+  this.applySettings();
+}
   toggleInvertColors() {
     this.invertColors.update(value => !value);
     this.applySettings();

@@ -19,110 +19,93 @@
 ========================================= */
 
 /* General text contrast */
-html.a11y-high-contrast body {
-  color: #17212a !important;
-}
+/* =========================================
+   ACCESSIBILITY — HIGH CONTRAST
+========================================= */
 
-/* Light backgrounds */
-html.a11y-high-contrast body {
-  background: #fff !important;
-}
+html.a11y-high-contrast {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
 
-html.a11y-high-contrast body .card,
-html.a11y-high-contrast body .room-card,
-html.a11y-high-contrast body .hotel-extra-card,
-html.a11y-high-contrast body .pad {
-  background-color: #fff !important;
-  border: 2px solid #243b4a !important;
-  box-shadow: none !important;
-}
+  /* All normal content text */
+  body #main-content :is(p, li, small, label, span, dt, dd) {
+    color: #111111 !important;
+  }
 
-/* Headings */
-html.a11y-high-contrast body h1,
-html.a11y-high-contrast body h2,
-html.a11y-high-contrast body h3,
-html.a11y-high-contrast body h4 {
-  color: #092b42 !important;
-}
+  /* Headings */
+  body #main-content :is(h1, h2, h3, h4, h5, h6) {
+    color: #000000 !important;
+  }
 
-/* Body text */
-html.a11y-high-contrast body p,
-html.a11y-high-contrast body li,
-html.a11y-high-contrast body label,
-html.a11y-high-contrast body small,
-html.a11y-high-contrast body dt,
-html.a11y-high-contrast body dd {
-  color: #17212a !important;
-}
+  /* Sections */
+  body #main-content section:not(.hero):not(.page-hero):not(.perks):not(.cta) {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 
-/* Teal accent text */
-html.a11y-high-contrast body h2 em,
-html.a11y-high-contrast body .pill,
-html.a11y-high-contrast body .ticks app-icon {
-  color: #075b60 !important;
-}
+  /* Cards */
+  body #main-content :is(
+    article,
+    .card,
+    .room-card,
+    .hotel-extra-card,
+    .review-card,
+    .amenity-card
+  ) {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #111111 !important;
+    box-shadow: none !important;
+  }
 
-/* Links */
-html.a11y-high-contrast body a {
-  color: #003d91 !important;
-  text-decoration: underline !important;
-  text-decoration-thickness: 2px !important;
-  text-underline-offset: 4px !important;
-}
+  /* Links */
+  body #main-content a:not(.btn) {
+    color: #003d91 !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+  }
 
-/* Buttons */
-html.a11y-high-contrast body button,
-html.a11y-high-contrast body .btn {
-  border: 2px solid currentColor !important;
-  font-weight: 800 !important;
-}
+  /* Buttons */
+  body #main-content button,
+  body #main-content .btn {
+    border: 2px solid #000000 !important;
+    font-weight: 800 !important;
+  }
 
-/* Input fields */
-html.a11y-high-contrast body input,
-html.a11y-high-contrast body select,
-html.a11y-high-contrast body textarea {
-  color: #111 !important;
-  background: #fff !important;
-  border: 2px solid #17212a !important;
-}
+  /* Form fields */
+  body #main-content :is(input, select, textarea) {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+  }
 
-/* Card and filter boundaries */
-html.a11y-high-contrast body .filters button,
-html.a11y-high-contrast body .pill {
-  border: 2px solid #17212a !important;
-}
+  /* Preserve dark image overlays and feature sections */
+  body #main-content :is(.hero, .page-hero, .perks, .cta) {
+    color: #ffffff !important;
+  }
 
-/* Preserve dark sections and their white text */
-html.a11y-high-contrast body .hero,
-html.a11y-high-contrast body .perks,
-html.a11y-high-contrast body .cta,
-html.a11y-high-contrast body footer {
-  color: #fff !important;
-}
+  body #main-content :is(.hero, .page-hero, .perks, .cta) * {
+    color: #ffffff !important;
+  }
 
-html.a11y-high-contrast body .hero *,
-html.a11y-high-contrast body .perks *,
-html.a11y-high-contrast body .cta *,
-html.a11y-high-contrast body footer * {
-  color: #fff !important;
-}
+  /* Header and footer */
+  body app-header,
+  body app-footer {
+    color: #ffffff !important;
+  }
 
-/* Hero links and buttons remain distinguishable */
-html.a11y-high-contrast body .hero a,
-html.a11y-high-contrast body .perks a,
-html.a11y-high-contrast body .cta a {
-  text-decoration: underline !important;
-}
+  /* Keyboard focus */
+  body :focus-visible {
+    outline: 4px solid #a65b00 !important;
+    outline-offset: 4px !important;
+  }
 
-/* Keyboard focus */
-html.a11y-high-contrast body :focus-visible {
-  outline: 4px solid #a65b00 !important;
-  outline-offset: 4px !important;
-}
-
-/* Keep photographs natural */
-html.a11y-high-contrast body img {
-  filter: none !important;
+  /* Preserve photographs */
+  body img {
+    filter: none !important;
+  }
 }
 /* =====================================
    ACCESSIBILITY: HIGHLIGHT LINKS
