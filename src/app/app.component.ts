@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './shared/components/header/header.component';
 import { Footer } from './shared/components/footer/footer.component';
 import { Tools } from './shared/components/tools/tools.component';
+import { Accessibility } from './shared/components/accessibility/accessibility.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer, Tools],
+  imports: [RouterOutlet, Header, Footer, Tools, Accessibility],
   templateUrl: './app.component.html',
 })
 export class App {}

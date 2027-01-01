@@ -1,0 +1,220 @@
+<!-- Floating accessibility button -->
+<button class="accessibility-trigger" type="button" aria-label="Open accessibility settings"
+    aria-controls="accessibility-panel" [attr.aria-expanded]="isOpen()" (click)="togglePanel()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <circle cx="12" cy="7" r="1.6" fill="currentColor" />
+        <path d="M5.5 10.5h13M12 10.5v8m0-5-4 5m4-5 4 5" fill="none" stroke="currentColor" stroke-width="1.9"
+            stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="trigger-label">Accessibility</span>
+</button>
+
+
+@if (isOpen()) {
+<div class="accessibility-backdrop" (click)="togglePanel()" aria-hidden="true"></div>
+
+<section class="accessibility-panel" id="accessibility-panel" role="dialog" aria-modal="false"
+    aria-labelledby="accessibility-title">
+    <div class="panel-header">
+        <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="7" r="1.6" fill="currentColor" />
+                    <path d="M5.5 10.5h13M12 10.5v8m0-5-4 5m4-5 4 5" fill="none" stroke="currentColor"
+                        stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </span>
+            <div>
+                <h2 id="accessibility-title">Accessibility</h2>
+                <p>Make your experience comfortable</p>
+            </div>
+        </div>
+
+        <button class="close-button" type="button" aria-label="Close accessibility settings" (click)="togglePanel()">
+            &times;
+        </button>
+    </div>
+
+
+<div class="panel-content">
+
+  <!-- TEXT AND READING -->
+  <div class="setting-group">
+    <h3 class="section-title">Text &amp; reading</h3>
+
+    <div class="setting-heading">
+      <div>
+        <h3>Text size</h3>
+        <p>Adjust page text size</p>
+      </div>
+      <span class="setting-value">{{ textSize() }}%</span>
+    </div>
+
+    <div class="text-controls">
+      <button type="button" (click)="decreaseText()" [disabled]="textSize() <= 80">A−</button>
+      <button type="button" (click)="resetText()">Reset</button>
+      <button type="button" (click)="increaseText()" [disabled]="textSize() >= 150">A+</button>
+    </div>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="textSpacing()" (click)="toggleTextSpacing()">
+      <span class="option-symbol">↔</span>
+      <span class="option-copy"><strong>Text spacing</strong><small>Increase letter and word spacing</small></span>
+      <span class="switch" [class.enabled]="textSpacing()"></span>
+    </button>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="lineHeight()" (click)="toggleLineHeight()">
+      <span class="option-symbol">↕</span>
+      <span class="option-copy"><strong>Line height</strong><small>Give lines more breathing room</small></span>
+      <span class="switch" [class.enabled]="lineHeight()"></span>
+    </button>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="readableFont()" (click)="toggleFont()">
+      <span class="option-symbol">Aa</span>
+      <span class="option-copy"><strong>Readable font</strong><small>Use a clear sans-serif typeface</small></span>
+      <span class="switch" [class.enabled]="readableFont()"></span>
+    </button>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="dyslexiaFont()" (click)="toggleDyslexiaFont()">
+      <span class="option-symbol">Ab</span>
+      <span class="option-copy"><strong>Dyslexia-friendly font</strong><small>Use a more distinct typeface</small></span>
+      <span class="switch" [class.enabled]="dyslexiaFont()"></span>
+    </button>
+
+    <div class="alignment-controls">
+      <span>Text alignment</span>
+      <div>
+        <button type="button" [class.selected]="textAlign() === 'left'"
+          [attr.aria-pressed]="textAlign() === 'left'" (click)="setTextAlign('left')">Left</button>
+        <button type="button" [class.selected]="textAlign() === 'center'"
+          [attr.aria-pressed]="textAlign() === 'center'" (click)="setTextAlign('center')">Center</button>
+        <button type="button" [class.selected]="textAlign() === 'right'"
+          [attr.aria-pressed]="textAlign() === 'right'" (click)="setTextAlign('right')">Right</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-divider"></div>
+
+  <!-- COLOUR AND CONTRAST -->
+  <div class="setting-group">
+    <h3 class="section-title">Colour &amp; contrast</h3>
+
+    @for (option of [
+      { title: 'High contrast', desc: 'Increase colour contrast', icon: '◐', value: highContrast(), action: 'contrast' },
+      { title: 'Dark mode', desc: 'Use a darker page appearance', icon: '◑', value: darkMode(), action: 'dark' },
+      { title: 'Invert colours', desc: 'Invert page colours', icon: '◒', value: invertColors(), action: 'invert' },
+      { title: 'Low saturation', desc: 'Reduce strong colours', icon: '◌', value: lowSaturation(), action: 'saturation' }
+    ]; track option.action) {
+      <button class="setting-option" type="button" role="switch"
+        [attr.aria-checked]="option.value"
+        (click)="option.action === 'contrast' ? toggleContrast() :
+                 option.action === 'dark' ? toggleDarkMode() :
+                 option.action === 'invert' ? toggleInvertColors() : toggleSaturation()">
+        <span class="option-symbol">{{ option.icon }}</span>
+        <span class="option-copy"><strong>{{ option.title }}</strong><small>{{ option.desc }}</small></span>
+        <span class="switch" [class.enabled]="option.value"></span>
+      </button>
+    }
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="hideImages()" (click)="toggleImages()">
+      <span class="option-symbol">▧</span>
+      <span class="option-copy"><strong>Hide images</strong><small>Hide decorative page images</small></span>
+      <span class="switch" [class.enabled]="hideImages()"></span>
+    </button>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="largeCursor()" (click)="toggleCursor()">
+      <span class="option-symbol">↖</span>
+      <span class="option-copy"><strong>Large cursor</strong><small>Make the mouse pointer larger</small></span>
+      <span class="switch" [class.enabled]="largeCursor()"></span>
+    </button>
+  </div>
+
+  <div class="setting-divider"></div>
+
+  <!-- NAVIGATION -->
+  <div class="setting-group">
+    <h3 class="section-title">Navigation &amp; focus</h3>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="highlightLinks()" (click)="toggleLinks()">
+      <span class="option-symbol">↗</span>
+      <span class="option-copy"><strong>Highlight links</strong><small>Make links easier to identify</small></span>
+      <span class="switch" [class.enabled]="highlightLinks()"></span>
+    </button>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="highlightHeadings()" (click)="toggleHeadings()">
+      <span class="option-symbol">H</span>
+      <span class="option-copy"><strong>Highlight headings</strong><small>Identify page section headings</small></span>
+      <span class="switch" [class.enabled]="highlightHeadings()"></span>
+    </button>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="highlightFocus()" (click)="toggleFocus()">
+      <span class="option-symbol">◎</span>
+      <span class="option-copy"><strong>Highlight keyboard focus</strong><small>Make the focused item stand out</small></span>
+      <span class="switch" [class.enabled]="highlightFocus()"></span>
+    </button>
+
+    <button class="setting-option" type="button" (click)="skipToContent()">
+      <span class="option-symbol">↓</span>
+      <span class="option-copy"><strong>Skip to main content</strong><small>Jump past the navigation</small></span>
+      <span class="option-arrow">→</span>
+    </button>
+  </div>
+
+  <div class="setting-divider"></div>
+
+  <!-- READING ASSISTANCE -->
+  <div class="setting-group">
+    <h3 class="section-title">Reading assistance</h3>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="reducedMotion()" (click)="toggleMotion()">
+      <span class="option-symbol">Ⅱ</span>
+      <span class="option-copy"><strong>Pause animations</strong><small>Reduce movement on the page</small></span>
+      <span class="switch" [class.enabled]="reducedMotion()"></span>
+    </button>
+
+    <button class="setting-option" type="button" role="switch"
+      [attr.aria-checked]="readingGuide()" (click)="toggleReadingGuide()">
+      <span class="option-symbol">━</span>
+      <span class="option-copy"><strong>Reading guide</strong><small>Follow text with a reading line</small></span>
+      <span class="switch" [class.enabled]="readingGuide()"></span>
+    </button>
+
+    <button class="setting-option" type="button" (click)="readSelectedText()">
+      <span class="option-symbol">🔊</span>
+      <span class="option-copy"><strong>Read selected text aloud</strong><small>Select text on the page first</small></span>
+      <span class="option-arrow">→</span>
+    </button>
+
+    @if (isSpeaking()) {
+      <button class="stop-speaking" type="button" (click)="stopSpeaking()">Stop reading aloud</button>
+    }
+  </div>
+
+</div>
+
+@if (readingGuide()) {
+  <div class="reading-guide" [style.top.px]="guideY()" aria-hidden="true"></div>
+}
+
+
+    <div class="panel-footer">
+        <button class="reset-button" type="button" (click)="resetAll()">
+            <span aria-hidden="true">↺</span>
+            Reset all settings
+        </button>
+        <span class="footer-note">Sportsman Inn · Accessibility</span>
+    </div>
+</section>
+}
