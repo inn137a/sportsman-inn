@@ -225,15 +225,33 @@ html.a11y-align-right body h4 {
 }
 
 
+/* =========================================
+   ACCESSIBILITY — INVERT COLOURS
+   Keep floating accessibility controls normal
+========================================= */
 
-/* INVERT COLOURS */
-
-html.a11y-invert-colors img,
-html.a11y-invert-colors video,
-html.a11y-invert-colors iframe {
+html.a11y-invert-colors #main-content {
   filter: invert(1) hue-rotate(180deg);
 }
 
+/* Restore natural image colours */
+html.a11y-invert-colors #main-content img,
+html.a11y-invert-colors #main-content video,
+html.a11y-invert-colors #main-content iframe {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* Keep header and footer natural */
+html.a11y-invert-colors app-header,
+html.a11y-invert-colors app-footer {
+  filter: none !important;
+}
+
+/* Keep accessibility button and panel visible */
+html.a11y-invert-colors app-accessibility,
+html.a11y-invert-colors app-accessibility * {
+  filter: none !important;
+}
 
 
 /* HIDE IMAGES */
