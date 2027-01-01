@@ -492,3 +492,74 @@
     transition: none !important;
   }
 }
+
+
+/* DARK MODE ICON VISIBILITY */
+:host-context(html.a11y-dark-mode) {
+
+  .panel-icon {
+    color: #f5c75e !important;
+
+
+
+    svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+      fill: none;
+      stroke: currentColor !important;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+
+      circle:nth-child(2) {
+        fill: currentColor;
+        stroke: none;
+      }
+    }
+  }
+
+  .option-symbol {
+    color: #8de1dc !important;
+    background: #294b5c !important;
+    opacity: 1 !important;
+  }
+
+  .option-arrow {
+    color: #8de1dc !important;
+  }
+
+  .switch {
+    background: #526779 !important;
+
+    &.enabled {
+      background: #0f9b91 !important;
+    }
+
+    &::after {
+      background: #ffffff !important;
+    }
+  }
+
+  .accessibility-panel button {
+    opacity: 1;
+  }
+
+  .close-button {
+    color: #ffffff !important;
+  }
+}
+
+.setting-value {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 28px;
+  background: #294b5c !important;
+  color: #ffffff !important;
+  font-size: .8rem !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
