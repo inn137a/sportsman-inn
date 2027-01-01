@@ -529,3 +529,132 @@ html.a11y-dark-mode app-accessibility .accessibility-panel :focus-visible {
   outline-offset: 3px !important;
 }
 
+/* =========================================
+   SPORTSMAN INN — FULL WEBSITE DARK MODE
+========================================= */
+
+html.a11y-dark-mode {
+  color-scheme: dark;
+
+  body {
+    background: #151d23 !important;
+    color: #eaf1f4 !important;
+  }
+
+  /* Main page backgrounds */
+  body #main-content,
+  body main {
+    background-color: #151d23 !important;
+    color: #eaf1f4 !important;
+  }
+
+  /* Light sections */
+  body #main-content section,
+  body #main-content .section,
+  body #main-content .sand,
+  body #main-content .mist,
+  body #main-content .hotel-extras-section,
+  body #main-content .why-section,
+  body #main-content .rooms-section {
+    background-color: #1b2932 !important;
+    color: #eaf1f4 !important;
+  }
+
+  /* Cards */
+  body #main-content article,
+  body #main-content .room-card,
+  body #main-content .hotel-extra-card,
+  body #main-content .card,
+  body #main-content .review-card,
+  body #main-content .amenity-card {
+    background-color: #263842 !important;
+    color: #eaf1f4 !important;
+    border-color: #405763 !important;
+  }
+
+  /* Headings */
+  body #main-content h1,
+  body #main-content h2,
+  body #main-content h3,
+  body #main-content h4,
+  body #main-content h5 {
+    color: #ffffff !important;
+  }
+
+  /* Text */
+  body #main-content p,
+  body #main-content li,
+  body #main-content span,
+  body #main-content label,
+  body #main-content small,
+  body #main-content dt,
+  body #main-content dd {
+    color: #d2dfe5;
+  }
+
+  /* Highlight text */
+  body #main-content em {
+    color: #72d0c8 !important;
+  }
+
+  /* Links */
+  body #main-content a:not(.btn) {
+    color: #83dcd5 !important;
+  }
+
+  /* Buttons */
+  body #main-content button:not(.btn) {
+    background-color: #263842;
+    color: #ffffff;
+    border-color: #526a77;
+  }
+
+  /* Forms */
+  body #main-content input,
+  body #main-content textarea,
+  body #main-content select {
+    background: #263842 !important;
+    color: #ffffff !important;
+    border-color: #526a77 !important;
+  }
+
+  /* Header */
+  body app-header .top {
+    background: #101c24 !important;
+    color: #ffffff !important;
+  }
+
+  body app-header header {
+    background: rgba(18, 35, 45, .96) !important;
+    border-color: #405763 !important;
+  }
+
+  body app-header nav a {
+    color: #edf5f7 !important;
+  }
+
+  /* Footer */
+  body app-footer footer {
+    background: #101c24 !important;
+    color: #edf5f7 !important;
+  }
+
+  /* Preserve image visibility */
+  body #main-content img {
+    filter: none;
+  }
+
+  /* Preserve image-based hero and dark feature sections */
+  body #main-content .hero,
+  body #main-content .page-hero,
+  body #main-content .perks,
+  body #main-content .cta {
+    color: #ffffff !important;
+  }
+
+  /* Accessibility panel */
+  body app-accessibility .accessibility-panel {
+    background: #172b3a !important;
+    color: #ffffff !important;
+  }
+}
