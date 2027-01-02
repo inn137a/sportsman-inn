@@ -23,6 +23,20 @@ const PATHS: Record<string, string> = {
   close: 'M5 5l14 14M19 5L5 19',
   menu: 'M3 6h18M3 12h18M3 18h18',
   access: 'M12 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM4 9l8 1 8-1M12 10v5M12 15l-4 6M12 15l4 6',
+
+  snowflake:
+  'M12 2v20M4 6l16 12M20 6L4 18M8 2l4 4 4-4M8 22l4-4 4 4M2 10l5 2-5 2M22 10l-5 2 5 2',
+shirt:
+  'M16 4l5 3-3 5-3-2v12H9V10l-3 2-3-5 5-3a5 5 0 0 0 8 0Z',
+'shopping-bag':
+  'M4 8h16l-1 13H5L4 8ZM9 8V6a3 3 0 0 1 6 0v2',
+
+refrigerator:
+  'M5 3h14v18H5zM5 11h14M9 7v1M9 15v2',
+
+microwave:
+  'M3 5h18v14H3zM6 8h10v8H6zM19 9h.01M19 12h.01M19 15h.01',
+
 };
 
 @Component({

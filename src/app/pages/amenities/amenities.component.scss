@@ -243,53 +243,46 @@
 }
 
 /* HOVER */
+
+/* CARD HOVER */
+.room-feature {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
 .room-feature:hover {
-  transform: translateY(-6px);
-  background: linear-gradient(145deg, #0f7c80, #10546a);
-  border-color: #f5b82e;
-  box-shadow: 0 18px 35px #00000030;
+  transform: none;
+  border-color: var(--teal, #0f7c80);
+  box-shadow: 0 10px 28px rgba(15, 124, 128, 0.12);
 }
 
-.room-feature:hover .feature-check {
-  transform: rotate(-8deg) scale(1.08);
-  border-radius: 50%;
+/* ICON HOVER */
+.feature-icon {
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease;
 }
 
-/* TABLET */
-@media (max-width: 1000px) {
-  .room-features-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-  .room-amenities-section {
-    padding: 48px 0;
-  }
-
-  .room-amenities-section .amenities-heading {
-    margin-bottom: 28px;
-  }
-
-  .room-features-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .room-feature {
-    min-height: 75px;
-    padding: 14px;
-  }
+.room-feature:hover .feature-icon {
+  transform: scale(1.12) rotate(-5deg);
+  background: var(--teal, #0f7c80);
+  color: #fff;
 }
 
 /* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
   .room-feature,
-  .feature-check {
+  .feature-icon {
     transition: none;
   }
+
+  .room-feature:hover .feature-icon {
+    transform: none;
+  }
 }
+
 /* LIGHTBOX */
 .amenity-lightbox {
   position: fixed;
@@ -481,3 +474,107 @@
   }
 }
 
+
+/* =========================================
+   ROOM AMENITIES — FEATURE CARDS
+========================================= */
+
+.room-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1050px;
+  margin: 35px auto 0;
+}
+
+.room-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 210px;
+  padding: 30px 22px;
+  border: 1px solid rgba(15, 124, 128, 0.14);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.room-feature:hover {
+  transform: translateY(-6px);
+  border-color: rgba(15, 124, 128, 0.4);
+  box-shadow: 0 14px 35px rgba(11, 45, 69, 0.09);
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 19px;
+  border-radius: 18px;
+  background: rgba(15, 124, 128, 0.09);
+  color: var(--teal, #0f7c80);
+  font-size: 1.7rem;
+}
+
+.room-feature h3 {
+  margin: 0 0 9px;
+  color: var(--navy, #0b2d45);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.room-feature p {
+  max-width: 240px;
+  margin: 0;
+  color: var(--ink, #4a5b68);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .room-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 520px) {
+  .room-features-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .room-feature {
+    min-height: 185px;
+    padding: 25px 18px;
+  }
+}
+
+/* DARK MODE */
+:host-context(html.a11y-dark-mode) .room-feature {
+  background: #263842;
+  border-color: #526a77;
+}
+
+:host-context(html.a11y-dark-mode) .room-feature h3 {
+  color: #fff;
+}
+
+:host-context(html.a11y-dark-mode) .room-feature p {
+  color: #d5e0e5;
+}
+
+:host-context(html.a11y-dark-mode) .feature-icon {
+  background: rgba(114, 208, 200, 0.12);
+  color: #72d0c8;
+}

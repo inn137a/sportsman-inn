@@ -7,7 +7,7 @@
     <p class="eyebrow">Plymouth · North Carolina</p>
     <h1>A comfortable stay, <em>minutes from the river</em></h1>
     <p class="lead">
-      Honest prices, clean renovated rooms, free breakfast and a spot to charge your boat.
+     Honest prices, comfortable renovated rooms, free Wi-Fi, and convenient parking for your stay in Plymouth.
     </p>
     <div class="btns">
       <a class="btn gold" [href]="site.booking" target="_blank" rel="noopener"
@@ -31,15 +31,7 @@
 <div class="facilities-wrap">
   <ul class="wrap strip">
 
-    <!-- Breakfast -->
-    <li>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 10h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-3Z"/>
-        <path d="M5 10V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>
-        <path d="M8 2v2M12 2v2M16 2v2"/>
-      </svg>
-      <span>Free Breakfast</span>
-    </li>
+
 
     <!-- Wi-Fi -->
     <li>
@@ -62,14 +54,14 @@
     </li>
 
     <!-- Boat Charging -->
-    <li>
+    <!-- <li>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/>
       </svg>
       <span>Boat Charging</span>
-    </li>
+    </li> -->
 
-    <!-- Dog Friendly -->
+    <!-- PET   Friendly -->
     <li>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 20s-8-4.5-8-10a4 4 0 0 1 7.5-2A4 4 0 0 1 20 10c0 5.5-8 10-8 10Z"/>
@@ -77,7 +69,7 @@
         <circle cx="11" cy="6.5" r="1"/>
         <circle cx="15" cy="7" r="1"/>
       </svg>
-      <span>Dog Friendly</span>
+      <span>Pet Friendly</span>
     </li>
 
     <!-- Front Desk -->
@@ -89,6 +81,15 @@
       <span>24h Front Desk</span>
     </li>
 
+    <!-- Air Conditioning -->
+<li>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 8h18M5 8V5h14v3M7 12v3m5-3v5m5-5v3" />
+    <path d="M7 18l-2 2m12-2 2 2" />
+  </svg>
+  <span>Air Conditioning</span>
+</li>
+
   </ul>
 </div>
 <section class="section why-section">
@@ -97,9 +98,7 @@
   <p class="eyebrow">Why choose Sportsman Inn</p>
       <h2>More than just a place to sleep</h2>
       <p>
-        A family-run, freshly renovated motel that keeps its old-school charm. Here for work,
-        fishing or a weekend away? We have the basics done well.
-      </p>
+       A comfortable place to stay in Plymouth, North Carolina. Whether you're visiting for work, fishing, or a weekend getaway, we offer practical comforts to make your stay convenient.</p>
       <ul class="ticks">
         @for (w of why; track w) {
           <li><app-icon name="check" /> {{ w }}</li>
@@ -111,7 +110,7 @@
       <img class="photo" [src]="photo.king" alt="Premium King Room" loading="lazy" />
       <div class="card plan pad">
         <h3>Plan your stay</h3>
-        <p>Free breakfast and parking included</p>
+        <p>Free Wi-Fi and parking included</p>
         <a class="btn gold" [href]="site.booking" target="_blank" rel="noopener"
           >Check availability</a
         >
@@ -138,7 +137,7 @@
       <div>
         <p class="eyebrow">Stay with us</p>
         <h2>Our <em>Rooms</em></h2>
-        <p>Every room includes free Wi-Fi, a fridge and a microwave. No resort fees.</p>
+        <p>Enjoy free Wi-Fi and convenient in-room amenities during your stay.</p>
       </div>
       <a class="link" routerLink="/rooms">View all rooms <app-icon name="arrow" /></a>
     </div>
@@ -150,18 +149,7 @@
   </div>
 </section>
 
-<ul class="perks">
-  <li class="wrap">
-    @for (p of perks; track p.title) {
-      <div>
-        <app-icon [name]="p.icon" />
-        <p>
-          <b>{{ p.title }}</b><span>{{ p.text }}</span>
-        </p>
-      </div>
-    }
-  </li>
-</ul>
+
 
 
 <section class="hotel-extras-section">
@@ -255,20 +243,31 @@
     <div appReveal>
       <p class="eyebrow">Accessible stays</p>
       <h2>Comfort for <em>every guest</em></h2>
+
       <p>
-        We offer ADA-compliant rooms and a wheelchair-accessible entry, and service animals are
-        welcome. TDD devices and vibration alarms are available on request.
+        We want every guest to have a comfortable stay.
+        Please contact us before booking to discuss your accessibility
+        requirements and confirm the available facilities.
       </p>
+
       <p>
-        <b>Need something specific?</b> Call before you arrive so we can confirm the room features
-        and get it ready.
+        <b>Have a specific request?</b>
+        Our team will be happy to discuss your needs before your arrival.
       </p>
+
       <div class="btns">
-        <a class="btn" [href]="site.tel">Call us</a
-        ><a class="btn ghost" routerLink="/contact">Send a request</a>
+        <a class="btn" [href]="site.tel">Call us</a>
+        <a class="btn ghost" routerLink="/contact">Send a request</a>
       </div>
     </div>
-    <img class="photo" [src]="photo.queen" alt="Double queen guest room" loading="lazy" appReveal />
+
+    <img
+      class="photo"
+      [src]="photo.queen"
+      alt="Double queen guest room"
+      loading="lazy"
+      appReveal
+    />
   </div>
 </section>
 
@@ -281,15 +280,20 @@
       loading="lazy"
       appReveal
     />
+
     <div appReveal [delay]="150">
-      <p class="eyebrow">Groups & longer stays</p>
-      <h2>Fishing crew, work team or family reunion?</h2>
+      <p class="eyebrow">Groups & Longer Stays</p>
+      <h2>Traveling with a crew, team or family?</h2>
+
       <p>
-        Ask about group rates for 10 or more guests and discounts for stays of 7 nights or more.
+        Whether you're visiting with a fishing crew, work team, or family,
+        we're here to help make your stay convenient.
+        Contact us to discuss your group's accommodation needs.
       </p>
+
       <div class="btns">
-        <a class="btn" routerLink="/contact">Request a quote</a
-        ><a class="btn ghost" routerLink="/rooms">Compare rooms</a>
+        <a class="btn" routerLink="/contact">Request a quote</a>
+        <a class="btn ghost" routerLink="/rooms">Compare rooms</a>
       </div>
     </div>
   </div>
@@ -347,7 +351,7 @@
 <section class="cta">
   <div class="wrap center" appReveal>
     <h2>Ready for your Plymouth stay?</h2>
-    <p>Free breakfast, Wi-Fi and parking come with your room.</p>
+    <p>Enjoy free Wi-Fi, convenient parking, and a comfortable stay in Plymouth.</p>
     <div class="btns">
       <a class="btn gold" [href]="site.booking" target="_blank" rel="noopener">Book your room</a
       ><a class="btn ghost" [href]="site.tel">{{ site.phone }}</a>

@@ -476,9 +476,10 @@
     width: calc(100% - 36px);
   }
 
-  .place-heading {
-    align-items: flex-start;
-    flex-direction: column;
+.place-heading {
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
     gap: 14px;
     margin-bottom: 22px;
   }

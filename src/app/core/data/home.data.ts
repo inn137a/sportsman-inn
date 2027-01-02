@@ -1,6 +1,5 @@
 import { ATTRACTIONS } from './attractions.data';
 import { img } from './assets';
-import { SITE } from './site.data';
 
 export const HERO = [
   {
@@ -31,39 +30,43 @@ export const PHOTO = {
 };
 
 export const HIGHLIGHTS = [
-  { icon: 'coffee', label: 'Free Breakfast' },
+  { icon: 'clock', label: '24-Hour Front Desk' },
   { icon: 'wifi', label: 'Free Wi-Fi' },
   { icon: 'car', label: 'Free Parking' },
-  { icon: 'boat', label: 'Boat Charging' },
-  { icon: 'paw', label: 'Dog Friendly' },
-  { icon: 'clock', label: '24h Front Desk' },
+  { icon: 'snowflake', label: 'Air Conditioning' },
+  { icon: 'paw', label: 'Pet Friendly' },
 ];
 
 export const HOME_WHY = [
-  'Free continental breakfast',
-  'Free high-speed Wi-Fi',
-  'Free parking for cars, trucks and boats',
-  'Boat charging outlets',
-  'Dog friendly with play area',
-  'Minutes from the Roanoke River',
+  'Free Wi-Fi',
+  'Air-conditioned rooms',
+  'Free parking',
+  'Pet-friendly accommodation',
+  '24-hour front desk',
+  'Convenient Plymouth location',
 ];
 
 export const HOME_EXTRAS = [
-  { icon: 'boat', title: 'Angler ready', text: 'Park your boat and charge it overnight.' },
   {
-    icon: 'users',
-    title: 'Outdoor hangout',
-    text: 'Gazebo, picnic tables, BBQ grill and cornhole.',
+    icon: 'bed',
+    title: 'Comfortable Rooms',
+    text: 'Relax in a comfortable room during your stay.',
   },
-  { icon: 'clock', title: 'Guest laundry', text: 'Handy for crews, families and longer stays.' },
-  { icon: 'coffee', title: 'Coffee & snacks', text: 'Coffee bar, vending machines and ice.' },
-];
-
-export const HOME_PERKS = [
-  { icon: 'check', title: 'Book direct', text: 'No OTA markups on our rates' },
-  { icon: 'clock', title: 'Easy check-in', text: `From ${SITE.checkIn}, desk staffed 24/7` },
-  { icon: 'paw', title: 'Bring your dog', text: 'Up to 35 lbs, fee applies' },
-  { icon: 'phone', title: 'Real people', text: SITE.phone },
+  {
+    icon: 'shirt',
+    title: 'Guest Laundry',
+    text: 'Self-service laundry facilities for added convenience.',
+  },
+  {
+    icon: 'shopping-bag',
+    title: 'Vending Machines',
+    text: 'Convenient access to snacks and refreshments.',
+  },
+  {
+  icon: 'clock',
+  title: '24-Hour Front Desk',
+  text: 'Our front desk is available around the clock to assist guests.'
+}
 ];
 
 export const HOME_EXPLORE = [

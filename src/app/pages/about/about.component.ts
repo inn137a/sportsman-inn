@@ -18,32 +18,32 @@ readonly image = '/assets/images/gallery-03-1779231827-0.webp';
     'https://pms.inngeniusai.com/widget/index.html?key=hbk_0d014a31e6b424bdfc3d6d7fdd780231';
 
   readonly sections = [
-    {
-      number: '01',
-      eyebrow: 'A LEGACY REBORN',
-      title: 'Classic Charm. Completely Reimagined.',
-      image: PHOTO.exterior,
-      alt: 'Sportsman Inn property exterior',
-      text: 'The Sportsman Inn has been a part of the Plymouth community for years. Our 32-room motel has undergone a complete renovation, preserving the old-school charm of a classic motel while upgrading every room for today’s traveler.',
-      detail: 'Enjoy high-speed Wi-Fi, flat-screen TVs, comfortable bedding and modern conveniences designed to make your stay relaxing.',
-    },
-    {
-      number: '02',
-      eyebrow: 'MADE FOR ADVENTURE',
-      title: 'The Ultimate Angler’s Retreat.',
-      image: PHOTO.boats,
-      alt: 'Boats and outdoor activities near Plymouth',
-      text: 'Plymouth is recognized for its outstanding fishing opportunities. Located just minutes from the Roanoke River and Albemarle Sound, Sportsman Inn is a convenient home base for anglers and outdoor enthusiasts.',
-      detail: 'Explore nearby boat ramps, local bait shops and the waters known for striped bass and a diverse river ecosystem.',
-    },
-    {
-      number: '03',
-      eyebrow: 'LOCAL HISTORY & CULTURE',
-      title: 'Explore Historic Plymouth.',
-      image: PHOTO.patio,
-      alt: 'Outdoor setting at Sportsman Inn',
-      text: 'Beyond the water, Plymouth offers a fascinating connection to American history. The town was the site of the Battle of Plymouth during the Civil War and is home to interesting historical landmarks.',
-      detail: 'Visit the Port O’ Plymouth Museum, discover the area’s maritime heritage or plan your trip around the annual North Carolina Black Bear Festival.',
-    },
-  ];
+  {
+    number: '01',
+    eyebrow: 'A LEGACY REBORN',
+    title: 'Classic Charm. Modern Comfort.',
+    image: PHOTO.exterior,
+    alt: 'Sportsman Inn property exterior',
+    text: 'The Sportsman Inn has been part of the Plymouth community for years. Our 32-room motel has undergone a complete renovation, bringing updated comforts to a classic motel setting.',
+    detail: 'Guests can enjoy free Wi-Fi, free parking, a mini-fridge and microwave in every room.',
+  },
+  {
+    number: '02',
+    eyebrow: 'MADE FOR ADVENTURE',
+    title: 'A Convenient Stay for Outdoor Enthusiasts.',
+    image: PHOTO.boats,
+    alt: 'Boats and outdoor activities near Plymouth',
+    text: 'Plymouth offers opportunities to enjoy fishing and outdoor recreation along the Roanoke River and surrounding waterways.',
+    detail: 'Explore nearby fishing access, boat ramps and the natural beauty of the Roanoke River and Albemarle Sound.',
+  },
+  {
+    number: '03',
+    eyebrow: 'LOCAL HISTORY & CULTURE',
+    title: 'Discover Historic Plymouth.',
+    image: PHOTO.patio,
+    alt: 'Outdoor setting at Sportsman Inn',
+    text: 'Plymouth has a rich history, including its important role in the Civil War and the 1864 Battle of Plymouth.',
+    detail: 'Visit the Port O’ Plymouth Museum, explore the town’s maritime heritage and discover local events such as the North Carolina Black Bear Festival.',
+  },
+];
 }

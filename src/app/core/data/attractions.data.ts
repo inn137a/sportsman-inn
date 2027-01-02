@@ -26,7 +26,7 @@ export const ATTRACTIONS = [
     '(252) 793-6600',
   ),
   at(
-    'Bear-ology',
+    'Bear-Ology',
     'bear_ology_1778260115',
     'History',
     '111 West Water Street, Plymouth',

@@ -1,44 +1,88 @@
+
 <app-page-hero
   eyebrow="Gallery"
   title="See for yourself"
   text="A visual tour of the property and rooms."
   [image]="image"
 />
+
 <section class="section">
   <div class="wrap">
-    <div class="filters">
+    <div class="filters" aria-label="Filter gallery photos">
       @for (c of cats; track c) {
-        <button [attr.aria-pressed]="cat() === c" (click)="cat.set(c)">{{ c }}</button>
+        <button
+          type="button"
+          [attr.aria-pressed]="cat() === c"
+          (click)="cat.set(c)"
+        >
+          {{ c }}
+        </button>
       }
     </div>
-    <div class="tiles">
+
+    <div class="tiles" aria-label="Gallery photos">
       @for (g of shown(); track g.src; let i = $index) {
         <button
           class="tile"
-          (click)="open.set(i)"
+          type="button"
+          (click)="openPhoto(i, $event)"
           appReveal
           [delay]="(i % 4) * 70"
-          [attr.aria-label]="'Open ' + g.cat + ' photo ' + (i + 1)"
+          [attr.aria-label]="'View ' + g.cat + ' photo ' + (i + 1)"
         >
-          <img [src]="g.src" [alt]="g.cat + ' photo ' + (i + 1)" loading="lazy" />
+          <img
+            [src]="g.src"
+            [alt]="g.cat + ' photo ' + (i + 1)"
+            loading="lazy"
+          />
         </button>
       }
     </div>
   </div>
 </section>
+
 @if (open() !== null) {
   <div
     class="box"
     role="dialog"
     aria-modal="true"
-    aria-label="Photo viewer"
-    (click)="open.set(null)"
+    [attr.aria-label]="'Photo viewer: ' + shown()[open()!].cat"
+    tabindex="-1"
+    #viewer
+    (click)="closeViewer()"
+    (keydown)="onViewerKeydown($event)"
   >
-    <img [src]="shown()[open()!].src" alt="Enlarged photo" (click)="$event.stopPropagation()" />
-    <button class="x" aria-label="Close"><app-icon name="close" /></button>
-    <button class="p" (click)="move(-1, $event)" aria-label="Previous">
+    <img
+      [src]="shown()[open()!].src"
+      [alt]="shown()[open()!].cat + ' photo ' + (open()! + 1)"
+      (click)="$event.stopPropagation()"
+    />
+
+    <button
+      class="x"
+      type="button"
+      aria-label="Close photo viewer"
+      (click)="closeViewer()"
+    >
+      <app-icon name="close" />
+    </button>
+
+    <button
+      class="p"
+      type="button"
+      aria-label="Previous photo"
+      (click)="move(-1, $event)"
+    >
       <app-icon name="left" />
     </button>
-    <button class="n" (click)="move(1, $event)" aria-label="Next"><app-icon name="right" /></button>
+
+    <button
+      class="n"
+      type="button"
+      aria-label="Next photo"
+      (click)="move(1, $event)"
+    >
+      <app-icon name="right" />
+    </button>
   </div>
 }

@@ -62,4 +62,58 @@ export const DINING = [
     6.44,
     '(252) 792-2666',
   ),
+  dn(
+  "McDonald's",
+  
+  'mcd',
+  'Fast Food',
+  'Burgers & Fast Food',
+  1.35, // Replace with verified distance
+  '(252) 793-9304',
+),
+
+dn(
+  'Subway',
+  'subway',
+  'Fast Food',
+  'Sandwiches',
+  1.08, // Replace with verified distance
+  '(252) 793-6622',
+),
+
+dn(
+  'Champs Chicken',
+  'champschicken',
+  'Fast Food',
+  'Fried Chicken',
+  0.99, // Add verified distance
+  '(252) 793-5884',
+),
+
+dn(
+  'Burger King',
+  'burgerking',
+  'Fast Food',
+  'Burgers',
+  1.67, // Add verified distance
+  '(252) 793-1199',
+),
+
+dn(
+  'Taco Bell / KFC',
+  'tacobell',
+  'Fast Food',
+  'Mexican & Fried Chicken',
+  1.76, // Replace with verified distance
+  '(252) 793-4499',
+),
+
+dn(
+  "Wendy's",
+  'wendys',
+  'Fast Food',
+  'Burgers & Chicken',
+  0.95, // Replace with verified distance
+  '(252) 741-1231',
+),
 ];

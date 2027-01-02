@@ -58,36 +58,50 @@
     </div>
   </section>
 
-  <!-- ROOM AMENITIES -->
-  <section class="room-amenities-section">
-    <div class="room-amenities-wrap">
+ 
+<!-- ROOM AMENITIES -->
+<section class="room-amenities-section">
+  <div class="room-amenities-wrap">
 
-      <div class="amenities-heading" appReveal>
-        <span class="section-eyebrow">INSIDE YOUR ROOM</span>
-        <h2>Comfort Comes Standard</h2>
-        <p>
-          Essential comforts and conveniences to help you
-          feel right at home.
-        </p>
-      </div>
+    <div class="amenities-heading" appReveal>
+      <span class="section-eyebrow">INSIDE YOUR ROOM</span>
+      <h2>Everyday Comforts, Included</h2>
+      <p>
+        Simple conveniences to make your stay easier
+        and more comfortable.
+      </p>
+    </div>
 
-      <div class="room-features-grid">
-        @for (f of room; track f; let i = $index) {
-          <div
-            class="room-feature"
-            appReveal
-            [delay]="(i % 3) * 70"
-          >
-            <span class="feature-check">
-              <app-icon name="check" />
-            </span>
-            <span>{{ f }}</span>
-          </div>
-        }
-      </div>
+    <div class="room-features-grid">
+
+      <article class="room-feature" appReveal [delay]="0">
+        <div class="feature-icon">
+          <app-icon name="wifi" />
+        </div>
+        <h3>Free Wi-Fi</h3>
+        <p>Stay connected throughout your visit.</p>
+      </article>
+
+      <article class="room-feature" appReveal [delay]="100">
+        <div class="feature-icon">
+          <app-icon name="refrigerator" />
+        </div>
+        <h3>Mini-fridge</h3>
+        <p>Keep your food and drinks chilled.</p>
+      </article>
+
+      <article class="room-feature" appReveal [delay]="200">
+        <div class="feature-icon">
+          <app-icon name="microwave" />
+        </div>
+        <h3>Microwave</h3>
+        <p>Conveniently warm your food during your stay.</p>
+      </article>
 
     </div>
-  </section>
+
+  </div>
+</section>
 
   <!-- IMAGE LIGHTBOX -->
 

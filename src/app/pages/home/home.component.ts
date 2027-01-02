@@ -8,7 +8,6 @@ import {
   HIGHLIGHTS,
   HOME_WHY,
   HOME_EXTRAS,
-  HOME_PERKS,
   HOME_EXPLORE,
 } from '../../core/data/home.data';
 import { ROOMS } from '../../core/data/rooms.data';
@@ -38,7 +37,6 @@ export class Home {
 
   readonly why = HOME_WHY;
   readonly extras = HOME_EXTRAS;
-  readonly perks = HOME_PERKS;
   readonly explore = HOME_EXPLORE;
 
   constructor() {

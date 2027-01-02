@@ -62,7 +62,7 @@
               <button
                 class="photo-trigger"
                 type="button"
-                (click)="openPreview(p)"
+               (click)="openPreview(p, $event)"
                 [attr.aria-label]="'Preview photo of ' + p.name"
               >
                 <img [src]="p.src" [alt]="p.name" loading="lazy" />
@@ -72,7 +72,7 @@
                 </span>
               </button>
 
-              <span class="distance">{{ p.miles }} mi away</span>
+             <span class="distance">Approx. {{ p.miles }} mi</span>
             </div>
 
             <div class="place-content">
@@ -140,7 +140,16 @@
 
 <!-- FULLSCREEN PHOTO PREVIEW -->
 @if (preview(); as p) {
-  <div class="place-lightbox" (click)="closePreview()">
+<div
+  #lightbox
+  class="place-lightbox"
+  role="dialog"
+  aria-modal="true"
+  tabindex="-1"
+  [attr.aria-label]="p.name + ' photo preview'"
+  (keydown)="onLightboxKeydown($event)"
+  (click)="closePreview()"
+>
 
     <button
       class="lightbox-close"
