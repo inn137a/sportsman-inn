@@ -564,3 +564,18 @@
 
 
 }
+
+/* INVERT COLORS — KEEP LIGHTBOX SMOOTH */
+
+:host-context(html.a11y-invert-colors) .lightbox {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+}
+
+:host-context(html.a11y-invert-colors) .lightbox-image {
+  animation: none !important;
+  transition: none !important;
+  filter: none !important;
+  transform: none !important;
+}

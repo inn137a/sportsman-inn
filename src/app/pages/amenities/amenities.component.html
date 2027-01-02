@@ -90,30 +90,32 @@
   </section>
 
   <!-- IMAGE LIGHTBOX -->
-  @if (selectedImage) {
-    <div
-      class="amenity-lightbox"
-      (click)="closeImage()"
-      (keydown.escape)="closeImage()"
-      tabindex="0"
+
+<!-- IMAGE LIGHTBOX -->
+<ng-template #lightboxTemplate>
+  <div
+    class="amenity-lightbox"
+    (click)="closeImage()"
+  >
+    <button
+      class="lightbox-close"
+      type="button"
+      aria-label="Close image"
+      (click)="closeImage(); $event.stopPropagation()"
     >
-     <button
-  class="lightbox-close"
-  type="button"
-  aria-label="Close image"
-  (click)="closeImage(); $event.stopPropagation()"
->
-  <span class="close-symbol">&times;</span>
-</button>
+      <span class="close-symbol">&times;</span>
+    </button>
 
-      <div
-        class="lightbox-content"
-        (click)="$event.stopPropagation()"
-      >
-        <img [src]="selectedImage" [alt]="selectedTitle" />
-        <p>{{ selectedTitle }}</p>
-      </div>
+    <div
+      class="lightbox-content"
+      (click)="$event.stopPropagation()"
+    >
+      <img
+        [src]="selectedImage"
+        [alt]="selectedTitle"
+      />
+
+      <p>{{ selectedTitle }}</p>
     </div>
-  }
-
-</main>
+  </div>
+</ng-template>

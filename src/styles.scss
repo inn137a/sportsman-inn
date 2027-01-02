@@ -162,6 +162,32 @@ body #main-content app-page-hero .ph::after {
 body #main-content app-place-list .distance {
   color: #ffffff !important;
 }
+
+  /* PLACE BADGES — HIGH CONTRAST */
+
+  body #main-content app-place-list .place-tags .food-tag {
+    background: #d9f2ef !important;
+    color: #064b4d !important;
+    -webkit-text-fill-color: #064b4d !important;
+    border: 2px solid #064b4d !important;
+    font-weight: 800 !important;
+  }
+
+  body #main-content app-place-list .place-tags .category-tag {
+    background: #fff0cc !important;
+    color: #593900 !important;
+    -webkit-text-fill-color: #593900 !important;
+    border: 2px solid #805500 !important;
+    font-weight: 800 !important;
+  }
+
+  body #main-content app-place-list .distance {
+    background: #071c2b !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    font-weight: 800 !important;
+  }
 }
 /* =====================================
    ACCESSIBILITY: HIGHLIGHT LINKS
@@ -626,4 +652,19 @@ html.a11y-high-contrast body #main-content app-page-hero .ph .sub {
   color: #e5edf2 !important;
   -webkit-text-fill-color: #e5edf2 !important;
   text-shadow: 0 2px 5px #000 !important;
+}
+
+
+/* ROOM LIGHTBOX — ABOVE ACCESSIBILITY FILTERS */
+
+.cdk-overlay-container {
+  z-index: 1000000 !important;
+}
+
+
+
+/* ACCESSIBLE IMAGE LIGHTBOX OVERLAY */
+
+.cdk-overlay-container {
+  z-index: 1000000 !important;
 }
