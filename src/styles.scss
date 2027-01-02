@@ -23,6 +23,34 @@ body #main-content :is(
 ):not(.hero p):not(.hero span) {
   color: #17232d !important;
 }
+
+/* HOME — FEATURE HIGHLIGHTS */
+
+body #main-content .feature-item strong,
+body #main-content .feature-item span,
+body #main-content .feature-item p {
+  color: #17232d !important;
+  -webkit-text-fill-color: #17232d !important;
+}
+
+/* HOME — READY FOR YOUR STAY CTA */
+
+body #main-content .home-cta h2,
+body #main-content .home-cta p,
+body #main-content .home-cta span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ABOUT — STAT / ROOMS HIGHLIGHT */
+
+body #main-content .about-stat strong,
+body #main-content .about-stat span,
+body #main-content .about-stat p {
+  color: #17232d !important;
+  -webkit-text-fill-color: #17232d !important;
+}
+
   /* Main text */
   body #main-content :is(
     p, li, small, label, span, strong, b,
@@ -217,10 +245,16 @@ html.a11y-highlight-links body a:focus-visible {
 }
 
 /* ACCESSIBILITY: READABLE FONT */
-html.a11y-readable-font,
+/* READABLE FONT — Arial */
 html.a11y-readable-font body,
 html.a11y-readable-font body * {
   font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* DYSLEXIA / ATKINSON FONT */
+html.a11y-dyslexia-font body,
+html.a11y-dyslexia-font body * {
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
 }
 
 /* ACCESSIBILITY: PAUSE ANIMATIONS */
@@ -612,27 +646,98 @@ html.a11y-line-height body :is(
 }
 
 /* =========================================
-   HIGH CONTRAST — HOME HERO LIGHT TEXT
+   HIGH CONTRAST — HOME PERKS
 ========================================= */
-/* HIGH CONTRAST — HOME HERO ONLY */
 
-html.a11y-high-contrast body #main-content .hero .copy > .eyebrow {
-  color: #fff0c2 !important;
-  -webkit-text-fill-color: #fff0c2 !important;
+html.a11y-high-contrast body #main-content .perks,
+html.a11y-high-contrast body #main-content .perks > li {
+  background: #071c2b !important;
+  color: #ffffff !important;
 }
 
-html.a11y-high-contrast body #main-content .hero .copy > h1 {
-  color: #f1f5f9 !important;
-  -webkit-text-fill-color: #f1f5f9 !important;
-  text-shadow: 0 2px 6px #000 !important;
+html.a11y-high-contrast body #main-content .perks p {
+  color: #dceaf0 !important;
+  -webkit-text-fill-color: #dceaf0 !important;
 }
 
-html.a11y-high-contrast body #main-content .hero .copy > h1 em {
-  color: #bde8e5 !important;
-  -webkit-text-fill-color: #bde8e5 !important;
+html.a11y-high-contrast body #main-content .perks b {
+  color: #f5b82e !important;
+  -webkit-text-fill-color: #f5b82e !important;
 }
 
-html.a11y-high-contrast body #main-content .hero .copy > .lead {
+html.a11y-high-contrast body #main-content .perks app-icon {
+  color: #f5b82e !important;
+}
+
+/* =========================================
+   HIGH CONTRAST — HOME BOOKING CTA
+========================================= */
+
+html.a11y-high-contrast body #main-content .cta {
+  background: linear-gradient(
+    115deg,
+    #075d60,
+    #071c2b 75%
+  ) !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast body #main-content .cta h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html.a11y-high-contrast body #main-content .cta p {
+  color: #e5edf2 !important;
+  -webkit-text-fill-color: #e5edf2 !important;
+}
+
+/* =========================================
+   HIGH CONTRAST — ABOUT ROOM COUNT
+========================================= */
+
+html.a11y-high-contrast body #main-content .room-count {
+  background: #071c2b !important;
+  border: 4px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast body #main-content .room-count strong {
+  color: #f5b82e !important;
+  -webkit-text-fill-color: #f5b82e !important;
+}
+
+html.a11y-high-contrast body #main-content .room-count span,
+html.a11y-high-contrast body #main-content .room-count small {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* =========================================
+   HIGH CONTRAST — ABOUT BOOKING BANNER
+========================================= */
+
+html.a11y-high-contrast body #main-content .about-booking {
+  background: #071c2b !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast body #main-content .about-booking .eyebrow {
+  color: #f5b82e !important;
+  -webkit-text-fill-color: #f5b82e !important;
+}
+
+html.a11y-high-contrast body #main-content .about-booking h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html.a11y-high-contrast body #main-content .about-booking h2 span {
+  color: #f5b82e !important;
+  -webkit-text-fill-color: #f5b82e !important;
+}
+
+html.a11y-high-contrast body #main-content .about-booking p {
   color: #e5edf2 !important;
   -webkit-text-fill-color: #e5edf2 !important;
 }

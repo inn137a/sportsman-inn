@@ -31,10 +31,44 @@ html.a11y-hide-images {
   }
 }
 
-/* LARGE CURSOR */
 /* LARGE ACCESSIBILITY CURSOR */
 
 html.a11y-large-cursor,
 html.a11y-large-cursor * {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M5 3 L5 38 L15 28 L22 43 L29 40 L22 25 L37 25 Z' fill='white' stroke='black' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto !important;
+}
+
+/* =========================================
+   DYSLEXIA FRIENDLY FONT
+========================================= */
+/* =========================================
+   ATKINSON HYPERLEGIBLE FONT
+========================================= */
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/assets/fonts/AtkinsonHyperlegibleNext-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/assets/fonts/AtkinsonHyperlegibleNext-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* READABLE FONT */
+html.a11y-readable-font body,
+html.a11y-readable-font body * {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* DYSLEXIA-FRIENDLY FONT */
+html.a11y-dyslexia-font body,
+html.a11y-dyslexia-font body * {
+  font-family: 'Atkinson Hyperlegible', Arial, sans-serif !important;
 }
