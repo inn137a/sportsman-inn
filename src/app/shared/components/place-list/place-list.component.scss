@@ -236,16 +236,15 @@
   bottom: 13px;
   z-index: 2;
   pointer-events: none;
-  padding: 7px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 8px 12px;
+  border: 1px solid #ffffff;
   border-radius: 30px;
-  background: rgba(11, 45, 69, 0.88);
-  color: #fff;
-  font-size: 0.69rem;
-  font-weight: 750;
-  backdrop-filter: blur(5px);
+  background: #071c2b;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  backdrop-filter: none;
 }
-
 /* CARD CONTENT */
 
 .place-content {
@@ -683,5 +682,35 @@
   .lightbox-close {
     top: 12px;
     right: 12px;
+  }
+}
+
+:host-context(html.a11y-high-contrast) .distance {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   PLACE LIST — DARK MODE
+========================================= */
+
+:host-context(html.a11y-dark-mode) {
+
+  .place-count {
+    background: #263842;
+    color: #72d0c8;
+    border: 1px solid #526a77;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .2);
+  }
+
+  .food-tag {
+    background: #174b4d;
+    color: #9ce4dc;
+    border: 1px solid #287574;
+  }
+
+  .category-tag {
+    background: #443c2c;
+    color: #f0d28d;
+    border: 1px solid #75613c;
   }
 }

@@ -27,7 +27,7 @@
   display: inline-block;
   margin-bottom: 9px;
   color: #b58b48;
-  font-size: 11px;
+ font-size: 0.6875rem; 
   font-weight: 800;
   letter-spacing: 2.5px;
 }
@@ -36,7 +36,7 @@
   margin: 0 0 10px;
   color: #14213d;
   font-family: Georgia, serif;
-  font-size: clamp(27px, 3.5vw, 39px);
+ font-size: clamp(1.6875rem, 3.5vw, 2.4375rem);
   line-height: 1.15;
 }
 
@@ -44,7 +44,7 @@
   max-width: 570px;
   margin: 0 auto;
   color: #747b88;
-  font-size: 14px;
+ font-size: 0.875rem;
   line-height: 1.7;
 }
 
@@ -126,7 +126,7 @@
   padding: 0;
   border: none;
   border-radius: 0;
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 
 .amenity-card:hover .image-zoom,
@@ -142,7 +142,7 @@
 
 .amenity-number {
   color: #bd985b;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -150,7 +150,7 @@
 .amenity-card-content h3 {
   margin: 5px 0 9px;
   color: #14213d;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 650;
 }
 
@@ -236,7 +236,7 @@
   color: #0b2d45;
   background: #f5b82e;
   border-radius: 11px;
-  font-size: 17px;
+  font-size: 1.0625rem;
   transition:
     transform 0.35s ease,
     border-radius 0.35s ease;
@@ -321,7 +321,7 @@
 .lightbox-content p {
   margin: 13px 0 0;
   color: #fff;
-  font-size: 15px;
+  font-size: 0.9375rem;
   letter-spacing: 0.5px;
 }
 
@@ -394,7 +394,7 @@
   }
 
   .amenity-card-content h3 {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
 
   .room-features-grid {
@@ -404,7 +404,7 @@
 
   .room-feature {
     padding: 10px;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 }
 
@@ -459,7 +459,7 @@
 
 .close-symbol {
   color: #fff;
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 300;
   line-height: 1;
   transform: translateY(-1px);

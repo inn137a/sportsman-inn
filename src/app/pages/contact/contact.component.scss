@@ -278,3 +278,105 @@ form [role='status'] {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================
+   CONTACT PAGE — DARK MODE
+   Sportsman Inn
+========================================= */
+
+:host-context(html.a11y-dark-mode) {
+
+  .section {
+    background: #151d23;
+  }
+
+  /* LEFT CONTACT AREA */
+  h2 {
+    color: #f1f6f8;
+  }
+
+  .cols > div > p a {
+    background: #263842;
+    border-color: #405762;
+    color: #d2dfe5;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .18);
+  }
+
+  .cols > div > p a:hover {
+    background: #304650;
+    border-color: #72d0c8;
+    color: #72d0c8;
+  }
+
+  .cols > div > p a app-icon {
+    background: #174b4d;
+    color: #72d0c8;
+  }
+
+  iframe {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+  }
+
+  /* CONTACT FORM */
+  form {
+    background: #263842;
+    border-color: #405762;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .25);
+  }
+
+  label {
+    color: #f1f6f8;
+  }
+
+  input,
+  select,
+  textarea {
+    background: #1c2a32;
+    border-color: #526a77;
+    color: #f1f6f8;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #a9bbc4;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    background: #1c2a32;
+    border-color: #72d0c8;
+    box-shadow: 0 0 0 3px rgba(114, 208, 200, .15);
+  }
+
+  select option {
+    background: #263842;
+    color: #f1f6f8;
+  }
+
+  .check {
+    color: #d2dfe5;
+  }
+
+  .check input {
+    accent-color: #72d0c8;
+  }
+
+  .btn {
+    background: #0f7c80;
+    color: #ffffff;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #15999a;
+  }
+
+  .btn:disabled {
+    background: #526a77;
+  }
+
+  form [role='status'] {
+    color: #72d0c8;
+  }
+}

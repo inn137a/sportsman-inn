@@ -653,3 +653,181 @@
     transition: none;
   }
 }
+
+/* =========================================
+   EVENTS PAGE — DARK MODE
+   Sportsman Inn
+========================================= */
+
+:host-context(html.a11y-dark-mode) {
+
+  .events-page {
+    background: #151d23;
+  }
+
+  /* INTRO */
+  .events-intro {
+    background: #1c2a32;
+  }
+
+  .intro-copy h2 {
+    color: #f1f6f8;
+  }
+
+  .intro-copy h2 em {
+    color: #72d0c8;
+  }
+
+  .intro-copy p {
+    color: #d2dfe5;
+  }
+
+  .intro-stat {
+    background: #263842;
+    border-color: #526a77;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+  }
+
+  .intro-stat::before {
+    border-color: rgba(114, 208, 200, .4);
+  }
+
+  .stat-number {
+    color: #72d0c8;
+  }
+
+  .stat-label {
+    color: #f1f6f8;
+  }
+
+  .stat-caption {
+    color: #bdcbd2;
+  }
+
+  /* EVENTS SECTION */
+  .events-list-section {
+    background: #151d23;
+  }
+
+  .events-heading h2 {
+    color: #f1f6f8;
+  }
+
+  .events-heading h2 em {
+    color: #72d0c8;
+  }
+
+  .events-heading p {
+    color: #bdcbd2;
+  }
+
+  .events-total {
+    background: #263842;
+    color: #72d0c8;
+    border-color: #526a77;
+  }
+
+  /* EVENT CARDS */
+  .event-card {
+    background: #263842;
+    border-color: #405762;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .22);
+  }
+
+  .event-card:hover {
+    border-color: #72d0c8;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, .35);
+  }
+
+  .event-date {
+    background: #1c2a32;
+    border-color: #405762;
+  }
+
+  .event-card:hover .event-date {
+    background: #174b4d;
+  }
+
+  .date-day {
+    color: #f1f6f8;
+  }
+
+  .date-month {
+    color: #72d0c8;
+  }
+
+  .date-year {
+    color: #bdcbd2;
+  }
+
+  .event-category {
+    background: #174b4d;
+    color: #9ce4dc;
+    border: 1px solid #287574;
+  }
+
+  .event-weekday {
+    color: #bdcbd2;
+  }
+
+  .event-content h3 {
+    color: #f1f6f8;
+  }
+
+  .event-card:hover .event-content h3 {
+    color: #72d0c8;
+  }
+
+  .event-venue {
+    color: #d2dfe5;
+  }
+
+  .venue-icon {
+    color: #72d0c8;
+  }
+
+  .event-footer {
+    border-color: #526a77;
+  }
+
+  .event-date-label {
+    color: #bdcbd2;
+  }
+
+  .event-directions {
+    color: #72d0c8;
+  }
+
+  .event-directions:hover {
+    color: #f5c95f;
+  }
+
+  /* EMPTY STATE */
+  .events-empty {
+    background: #263842;
+    border-color: #526a77;
+  }
+
+  .events-empty h3 {
+    color: #f1f6f8;
+  }
+
+  .events-empty p {
+    color: #bdcbd2;
+  }
+
+  /* INFORMATION NOTE */
+  .events-note {
+    background: #263842;
+    border-color: #405762;
+  }
+
+  .note-icon {
+    background: #0f7c80;
+    color: #ffffff;
+  }
+
+  .events-note p {
+    color: #d2dfe5;
+  }
+}

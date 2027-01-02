@@ -77,10 +77,13 @@
 
             <div class="place-content">
 
-              <div class="place-tags">
-                <span class="food-tag">{{ p.food ?? p.cat }}</span>
-                <span class="category-tag">{{ p.cat }}</span>
-              </div>
+            <div class="place-tags">
+  @if (p.food && p.food !== p.cat) {
+    <span class="food-tag">{{ p.food }}</span>
+  }
+
+  <span class="category-tag">{{ p.cat }}</span>
+</div>
 
               <h3>{{ p.name }}</h3>
 

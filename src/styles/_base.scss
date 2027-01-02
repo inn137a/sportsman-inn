@@ -34,6 +34,15 @@ a {
   text-decoration: none;
 }
 
+
+/* ACCESSIBILITY */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+
+
 /* HEADINGS */
 h1,
 h2,
@@ -63,12 +72,6 @@ h3 {
 
 h3 a {
   color: inherit;
-}
-
-/* ACCESSIBILITY */
-:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
 }
 
 /* MOBILE TYPOGRAPHY */

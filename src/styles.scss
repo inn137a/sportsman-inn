@@ -10,84 +10,146 @@
 
 
 /* =========================================
-   ACCESSIBILITY: HIGH CONTRAST
-   Sportsman Inn
+   ACCESSIBILITY — HIGH CONTRAST
+   Sportsman Inn navy and teal branding
 ========================================= */
 
-
-
 html.a11y-high-contrast {
-  body {
-    background: #ffffff !important;
-    color: #111111 !important;
-  }
-
-  /* All normal content text */
-  body #main-content :is(p, li, small, label, span, dt, dd) {
-    color: #111111 !important;
+/* Headings — exclude dark image heroes */
+/* Main text — exclude hero text */
+body #main-content :is(
+  p, li, small, label, span, strong, b,
+  dt, dd, figcaption, blockquote, legend
+):not(.hero p):not(.hero span) {
+  color: #17232d !important;
+}
+  /* Main text */
+  body #main-content :is(
+    p, li, small, label, span, strong, b,
+    dt, dd, figcaption, blockquote, legend
+  ) {
+    color: #17232d !important;
   }
 
   /* Headings */
   body #main-content :is(h1, h2, h3, h4, h5, h6) {
-    color: #000000 !important;
+    color: #071c2b !important;
+    font-weight: 800 !important;
   }
 
-  /* Sections */
+  /* Light section backgrounds */
   body #main-content section:not(.hero):not(.page-hero):not(.perks):not(.cta) {
-    background: #ffffff !important;
-    color: #000000 !important;
+    background-color: #ffffff !important;
+    color: #101820 !important;
   }
 
   /* Cards */
   body #main-content :is(
-    article,
-    .card,
-    .room-card,
-    .hotel-extra-card,
-    .review-card,
-    .amenity-card
+    article, .card, .room-card, .hotel-extra-card,
+    .review-card, .amenity-card
   ) {
     background: #ffffff !important;
-    color: #000000 !important;
-    border: 2px solid #111111 !important;
+    color: #101820 !important;
+    border: 2px solid #263b49 !important;
     box-shadow: none !important;
   }
 
   /* Links */
-  body #main-content a:not(.btn) {
-    color: #003d91 !important;
-    text-decoration: underline !important;
-    text-decoration-thickness: 2px !important;
-  }
+body #main-content a:not(.btn):not(.booking-btn):not(.details-link):not(.directions-link) {
+  color: #003f75 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 3px !important;
+}
 
   /* Buttons */
   body #main-content button,
   body #main-content .btn {
-    border: 2px solid #000000 !important;
+    border: 2px solid #092b42 !important;
     font-weight: 800 !important;
+    box-shadow: none !important;
   }
 
   /* Form fields */
   body #main-content :is(input, select, textarea) {
     background: #ffffff !important;
-    color: #000000 !important;
-    border: 2px solid #000000 !important;
+    color: #101820 !important;
+    border: 2px solid #263b49 !important;
   }
 
-  /* Preserve dark image overlays and feature sections */
-  body #main-content :is(.hero, .page-hero, .perks, .cta) {
+  body #main-content :is(input, textarea)::placeholder {
+    color: #45545f !important;
+    opacity: 1 !important;
+  }
+
+  /* Tables */
+  body #main-content :is(table, th, td) {
+    border-color: #263b49 !important;
+  }
+
+  /* Header */
+  body app-header .top {
+    background: #071c2b !important;
     color: #ffffff !important;
   }
 
-  body #main-content :is(.hero, .page-hero, .perks, .cta) * {
+  body app-header header {
+    background: #ffffff !important;
+    border-bottom: 2px solid #092b42 !important;
+  }
+
+  body app-header :is(a, button, span) {
+    color: #092b42 !important;
+  }
+
+  /* Footer */
+  body app-footer footer {
+    background: #071c2b !important;
     color: #ffffff !important;
   }
 
-  /* Header and footer */
-  body app-header,
-
-  body app-footer {
+  body app-footer :is(p, span, small, li, a, h2, h3, h4) {
     color: #ffffff !important;
+  }
+
+  /* Preserve hero imagery and white hero text */
+/* =========================================
+   HIGH CONTRAST — SHARED PAGE HERO
+========================================= */
+
+body #main-content app-page-hero .ph {
+  color: #ffffff !important;
+  background-color: #071c2b !important;
+}
+
+body #main-content app-page-hero .ph .eyebrow,
+body #main-content app-page-hero .ph h1 {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9) !important;
+}
+
+body #main-content app-page-hero .ph .sub {
+  color: #ffffff !important;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Keep the hero image visible */
+body #main-content app-page-hero .ph img {
+  filter: none !important;
+}
+
+/* Strengthen the image overlay for text readability */
+body #main-content app-page-hero .ph::after {
+  background: linear-gradient(
+    90deg,
+    rgba(5, 20, 32, 0.94),
+    rgba(5, 20, 32, 0.62)
+  ) !important;
+}
+  /* Preserve photographs */
+  body img {
+    filter: none !important;
   }
 
   /* Keyboard focus */
@@ -96,10 +158,10 @@ html.a11y-high-contrast {
     outline-offset: 4px !important;
   }
 
-  /* Preserve photographs */
-  body img {
-    filter: none !important;
-  }
+  /* Attraction distance badge text */
+body #main-content app-place-list .distance {
+  color: #ffffff !important;
+}
 }
 /* =====================================
    ACCESSIBILITY: HIGHLIGHT LINKS
@@ -110,12 +172,22 @@ html.a11y-highlight-links body a {
   text-decoration-thickness: 3px !important;
   text-underline-offset: 5px !important;
   outline-offset: 4px !important;
+  font-weight: 700 !important;
 }
 
 html.a11y-highlight-links body a:hover {
   background: #fff2c7 !important;
   color: #092b42 !important;
   outline: 2px solid #d18b00 !important;
+  border-radius: 3px;
+}
+
+/* Keyboard navigation */
+html.a11y-highlight-links body a:focus-visible {
+  background: #fff2c7 !important;
+  color: #092b42 !important;
+  outline: 3px solid #d18b00 !important;
+  outline-offset: 4px !important;
 }
 
 /* ACCESSIBILITY: READABLE FONT */
@@ -134,10 +206,9 @@ html.a11y-still *::after {
   scroll-behavior: auto !important;
 }
 
-
-/* =====================================
-   ACCESSIBILITY: LOW SATURATION
-===================================== */
+/* =========================================
+   ACCESSIBILITY — LOW SATURATION
+========================================= */
 
 html.a11y-low-saturation app-header,
 html.a11y-low-saturation #main-content,
@@ -146,76 +217,30 @@ html.a11y-low-saturation app-footer {
 }
 
 /* =========================================
-   SPORTSMAN INN - GLOBAL ACCESSIBILITY
-========================================= */
-
-/* TEXT SPACING */
-/* TEXT SPACING */
-html.a11y-text-spacing body p,
-html.a11y-text-spacing body li,
-html.a11y-text-spacing body h1,
-html.a11y-text-spacing body h2,
-html.a11y-text-spacing body h3,
-html.a11y-text-spacing body h4 {
-  letter-spacing: .06em !important;
-  word-spacing: .12em !important;
-}
-
-/* LINE HEIGHT */
-html.a11y-line-height body p,
-html.a11y-line-height body li {
-  line-height: 2 !important;
-}
-
-/* FONT OPTIONS */
-html.a11y-readable-font body,
-html.a11y-readable-font body * {
-  font-family: Arial, Helvetica, sans-serif !important;
-}
-
-html.a11y-dyslexia-font body,
-html.a11y-dyslexia-font body * {
-  font-family: "Trebuchet MS", Verdana, sans-serif !important;
-}
-
-/* TEXT ALIGNMENT */
-html.a11y-align-center body p,
-html.a11y-align-center body li {
-  text-align: center !important;
-}
-
-html.a11y-align-right body p,
-html.a11y-align-right body li {
-  text-align: right !important;
-}
-
-/* Keep headings in their original layout */
-html.a11y-align-center body h1,
-html.a11y-align-center body h2,
-html.a11y-align-center body h3,
-html.a11y-align-center body h4,
-html.a11y-align-right body h1,
-html.a11y-align-right body h2,
-html.a11y-align-right body h3,
-html.a11y-align-right body h4 {
-  text-align: inherit;
-}
-
-
-/* =========================================
    ACCESSIBILITY — INVERT COLOURS
-   Keep floating accessibility controls normal
 ========================================= */
 
+/* Invert the main content */
 html.a11y-invert-colors #main-content {
-  filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg) !important;
 }
 
-/* Restore natural image colours */
+/* Preserve natural image colours */
 html.a11y-invert-colors #main-content img,
 html.a11y-invert-colors #main-content video,
 html.a11y-invert-colors #main-content iframe {
-  filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Combine inversion and low saturation */
+html.a11y-invert-colors.a11y-low-saturation #main-content {
+  filter: invert(1) hue-rotate(180deg) saturate(.25) !important;
+}
+
+html.a11y-invert-colors.a11y-low-saturation #main-content img,
+html.a11y-invert-colors.a11y-low-saturation #main-content video,
+html.a11y-invert-colors.a11y-low-saturation #main-content iframe {
+  filter: invert(1) hue-rotate(180deg) saturate(4) !important;
 }
 
 /* Keep header and footer natural */
@@ -224,58 +249,22 @@ html.a11y-invert-colors app-footer {
   filter: none !important;
 }
 
-/* Keep accessibility button and panel visible */
+/* Keep accessibility widget unaffected */
 html.a11y-invert-colors app-accessibility,
 html.a11y-invert-colors app-accessibility * {
   filter: none !important;
 }
 
 
-/* HIDE IMAGES */
-html.a11y-hide-images body img,
-html.a11y-hide-images body picture,
-html.a11y-hide-images body video {
-  visibility: hidden !important;
-}
-
-/* LARGE CURSOR */
-html.a11y-large-cursor,
-html.a11y-large-cursor body,
-html.a11y-large-cursor body * {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M5 2 L5 29 L12 22 L17 33 L22 30 L17 20 L27 20 Z' fill='white' stroke='black' stroke-width='2'/%3E%3C/svg%3E") 5 2, auto !important;
-}
-
-/* HIGHLIGHT LINKS */
-html.a11y-highlight-links body a {
-  outline: 2px solid #d18b00 !important;
-  outline-offset: 3px !important;
-  text-decoration: underline !important;
-}
-
-/* HIGHLIGHT HEADINGS */
-html.a11y-highlight-headings body h1,
-html.a11y-highlight-headings body h2,
-html.a11y-highlight-headings body h3,
-html.a11y-highlight-headings body h4 {
-  outline: 2px dashed #0f7c80 !important;
-  outline-offset: 5px !important;
-}
-
 /* =====================================
-   ACCESSIBILITY: KEYBOARD FOCUS
+   ACCESSIBILITY: HIGHLIGHT KEYBOARD FOCUS
 ===================================== */
-
-html.a11y-highlight-focus body :focus {
-  outline: 3px solid #f5b82e !important;
-  outline-offset: 4px !important;
-}
 
 html.a11y-highlight-focus body :focus-visible {
   outline: 4px solid #f5b82e !important;
   outline-offset: 5px !important;
-  box-shadow: 0 0 0 7px rgba(15, 124, 128, .3) !important;
-  position: relative;
-  z-index: 2;
+  box-shadow: 0 0 0 7px rgba(15, 124, 128, 0.3) !important;
+  border-radius: 3px;
 }
 
 html.a11y-highlight-focus body a:focus-visible,
@@ -368,160 +357,48 @@ app-accessibility .reading-guide {
   cursor: pointer;
 }
 
-
 /* =========================================
-   ACCESSIBILITY PANEL - DARK MODE
-   Single consolidated style
+   ACCESSIBILITY — TEXT ALIGNMENT
 ========================================= */
 
-html.a11y-dark-mode app-accessibility .accessibility-panel {
-  background: #172b3a !important;
-  color: #f1f5f9 !important;
-  border: 1px solid #526779 !important;
-}
-
-/* Panel header */
-html.a11y-dark-mode app-accessibility .panel-header {
-  background: linear-gradient(120deg, #092b42, #075b60) !important;
-}
-
-html.a11y-dark-mode app-accessibility .panel-header :is(h2, p, svg, button) {
-  color: #fff !important;
-}
-
-/* Panel content */
-html.a11y-dark-mode app-accessibility .panel-content {
-  background: #172b3a !important;
-  color: #f1f5f9 !important;
-}
-
-/* Section titles */
-html.a11y-dark-mode app-accessibility .section-title {
-  color: #8de1dc !important;
-}
-
-/* All text inside the menu */
-html.a11y-dark-mode app-accessibility .accessibility-panel :is(
-  h2, h3, p, span, strong, small, label
+/* LEFT ALIGNMENT */
+html.a11y-align-left #main-content :is(
+  p, li, h1, h2, h3, h4, h5, h6,
+  blockquote, figcaption, label, dt, dd
 ) {
-  color: #f1f5f9 !important;
+  text-align: left !important;
 }
 
-/* Descriptions */
-html.a11y-dark-mode app-accessibility .option-copy small,
-html.a11y-dark-mode app-accessibility .setting-heading p {
-  color: #bdcbd5 !important;
+/* CENTER ALIGNMENT */
+html.a11y-align-center #main-content :is(
+  p, li, h1, h2, h3, h4, h5, h6,
+  blockquote, figcaption, label, dt, dd
+) {
+  text-align: center !important;
 }
 
-/* Text size percentage */
-html.a11y-dark-mode app-accessibility .setting-value {
-  color: #f5c75e !important;
+/* RIGHT ALIGNMENT */
+html.a11y-align-right #main-content :is(
+  p, li, h1, h2, h3, h4, h5, h6,
+  blockquote, figcaption, label, dt, dd
+) {
+  text-align: right !important;
 }
 
-/* Setting option cards */
-html.a11y-dark-mode app-accessibility .setting-option {
-  background: #223b4d !important;
-  color: #fff !important;
-  border: 1px solid #526779 !important;
+/* Form fields */
+html.a11y-align-left #main-content :is(input, textarea),
+html.a11y-align-left #main-content select {
+  text-align: left !important;
 }
 
-html.a11y-dark-mode app-accessibility .setting-option:hover {
-  background: #2b485c !important;
-  border-color: #8de1dc !important;
+html.a11y-align-center #main-content :is(input, textarea),
+html.a11y-align-center #main-content select {
+  text-align: center !important;
 }
 
-/* Icons */
-html.a11y-dark-mode app-accessibility .option-symbol,
-html.a11y-dark-mode app-accessibility .option-arrow {
-  color: #8de1dc !important;
-}
-
-/* Text size controls */
-html.a11y-dark-mode app-accessibility .text-controls button {
-  background: #223b4d !important;
-  color: #fff !important;
-  border: 1px solid #526779 !important;
-}
-
-html.a11y-dark-mode app-accessibility .text-controls button:hover {
-  background: #075b60 !important;
-  border-color: #8de1dc !important;
-}
-
-html.a11y-dark-mode app-accessibility .text-controls button:disabled {
-  color: #bdcbd5 !important;
-  opacity: .45 !important;
-}
-
-/* Text alignment */
-html.a11y-dark-mode app-accessibility .alignment-controls > span {
-  color: #f1f5f9 !important;
-}
-
-html.a11y-dark-mode app-accessibility .alignment-controls button {
-  background: #223b4d !important;
-  color: #f1f5f9 !important;
-  border: 1px solid #526779 !important;
-}
-
-html.a11y-dark-mode app-accessibility .alignment-controls button.selected,
-html.a11y-dark-mode app-accessibility .alignment-controls button:hover {
-  background: #075b60 !important;
-  color: #fff !important;
-  border-color: #8de1dc !important;
-}
-
-/* Switches */
-html.a11y-dark-mode app-accessibility .switch {
-  background: #526779 !important;
-  border-color: #8193a1 !important;
-}
-
-html.a11y-dark-mode app-accessibility .switch.enabled {
-  background: #0f9b91 !important;
-  border-color: #8de1dc !important;
-}
-
-/* Dividers */
-html.a11y-dark-mode app-accessibility .setting-divider {
-  background: #405568 !important;
-  border-color: #405568 !important;
-}
-
-/* Footer */
-html.a11y-dark-mode app-accessibility .panel-footer {
-  background: #122331 !important;
-  border-top: 1px solid #405568 !important;
-}
-
-html.a11y-dark-mode app-accessibility .reset-button {
-  background: #223b4d !important;
-  color: #8de1dc !important;
-  border: 1px solid #526779 !important;
-}
-
-html.a11y-dark-mode app-accessibility .footer-note {
-  color: #bdcbd5 !important;
-}
-
-/* Close button */
-html.a11y-dark-mode app-accessibility .close-button {
-  background: rgba(255,255,255,.12) !important;
-  color: #fff !important;
-  border-color: rgba(255,255,255,.3) !important;
-}
-
-/* Stop reading */
-html.a11y-dark-mode app-accessibility .stop-speaking {
-  background: #512c35 !important;
-  color: #fff !important;
-  border-color: #b66b79 !important;
-}
-
-/* Keyboard focus */
-html.a11y-dark-mode app-accessibility .accessibility-panel :focus-visible {
-  outline: 3px solid #f5c75e !important;
-  outline-offset: 3px !important;
+html.a11y-align-right #main-content :is(input, textarea),
+html.a11y-align-right #main-content select {
+  text-align: right !important;
 }
 
 /* =========================================
@@ -544,7 +421,7 @@ html.a11y-dark-mode {
   }
 
   /* Light sections */
-  body #main-content section,
+body #main-content section:not(.hero):not(.page-hero):not(.perks):not(.cta), 
   body #main-content .section,
   body #main-content .sand,
   body #main-content .mist,
@@ -567,35 +444,39 @@ html.a11y-dark-mode {
     border-color: #405763 !important;
   }
 
-  /* Headings */
-  body #main-content h1,
-  body #main-content h2,
-  body #main-content h3,
-  body #main-content h4,
-  body #main-content h5 {
-    color: #ffffff !important;
-  }
-
-  /* Text */
-  body #main-content p,
-  body #main-content li,
-  body #main-content span,
-  body #main-content label,
-  body #main-content small,
-  body #main-content dt,
-  body #main-content dd {
-    color: #d2dfe5;
-  }
+/* Headings */
+body #main-content h1,
+body #main-content h2,
+body #main-content h3,
+body #main-content h4,
+body #main-content h5,
+body #main-content h6 {
+  color: #ffffff !important;
+}
+/* Main page text */
+body #main-content p,
+body #main-content li,
+body #main-content span,
+body #main-content label,
+body #main-content small,
+body #main-content dt,
+body #main-content dd {
+  color: #d2dfe5 !important;
+}
 
   /* Highlight text */
   body #main-content em {
     color: #72d0c8 !important;
   }
+/* Links */
+body #main-content a:not(.btn) {
+  color: #83dcd5 !important;
+}
 
-  /* Links */
-  body #main-content a:not(.btn) {
-    color: #83dcd5 !important;
-  }
+/* Emphasized text */
+body #main-content em {
+  color: #72d0c8 !important;
+}
 
   /* Buttons */
   body #main-content button:not(.btn) {
@@ -654,3 +535,95 @@ html.a11y-dark-mode {
   }
 }
 
+
+
+/* =====================================
+   ACCESSIBILITY: HIGHLIGHT HEADINGS
+===================================== */
+
+html.a11y-highlight-headings body #main-content h1,
+html.a11y-highlight-headings body #main-content h2,
+html.a11y-highlight-headings body #main-content h3,
+html.a11y-highlight-headings body #main-content h4,
+html.a11y-highlight-headings body #main-content h5,
+html.a11y-highlight-headings body #main-content h6 {
+  text-decoration: underline !important;
+  text-decoration-color: #e0a526 !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 6px !important;
+}
+
+/* =========================================
+   ACCESSIBILITY — TEXT SPACING
+========================================= */
+
+html.a11y-text-spacing body :is(
+  #main-content,
+  app-header,
+  app-footer
+) :is(
+  p, li, h1, h2, h3, h4, h5, h6,
+  blockquote, figcaption, label,
+  small, dt, dd
+) {
+  letter-spacing: 0.08em !important;
+  word-spacing: 0.16em !important;
+}
+
+/* =========================================
+   ACCESSIBILITY — LINE HEIGHT
+========================================= */
+
+html.a11y-line-height body :is(
+  #main-content,
+  app-header,
+  app-footer
+) :is(
+  p, li, h1, h2, h3, h4, h5, h6,
+  blockquote, figcaption, label, small, dd
+) {
+  line-height: 1.8 !important;
+}
+
+/* =========================================
+   HIGH CONTRAST — HOME HERO LIGHT TEXT
+========================================= */
+/* HIGH CONTRAST — HOME HERO ONLY */
+
+html.a11y-high-contrast body #main-content .hero .copy > .eyebrow {
+  color: #fff0c2 !important;
+  -webkit-text-fill-color: #fff0c2 !important;
+}
+
+html.a11y-high-contrast body #main-content .hero .copy > h1 {
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  text-shadow: 0 2px 6px #000 !important;
+}
+
+html.a11y-high-contrast body #main-content .hero .copy > h1 em {
+  color: #bde8e5 !important;
+  -webkit-text-fill-color: #bde8e5 !important;
+}
+
+html.a11y-high-contrast body #main-content .hero .copy > .lead {
+  color: #e5edf2 !important;
+  -webkit-text-fill-color: #e5edf2 !important;
+}
+
+/* =========================================
+   HIGH CONTRAST — OTHER PAGE HERO TEXT
+========================================= */
+
+html.a11y-high-contrast body #main-content app-page-hero .ph .eyebrow,
+html.a11y-high-contrast body #main-content app-page-hero .ph h1 {
+  color: #f1f5f9 !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  text-shadow: 0 2px 6px #000 !important;
+}
+
+html.a11y-high-contrast body #main-content app-page-hero .ph .sub {
+  color: #e5edf2 !important;
+  -webkit-text-fill-color: #e5edf2 !important;
+  text-shadow: 0 2px 5px #000 !important;
+}

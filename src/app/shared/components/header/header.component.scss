@@ -435,3 +435,56 @@ header.stuck .progress {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* =========================================
+   HEADER — MOBILE MENU DARK MODE
+========================================= */
+
+:host-context(html.a11y-dark-mode) {
+
+  header {
+    background: #142b3a !important;
+    border-color: #365264 !important;
+  }
+
+  header.stuck {
+    background: rgba(20, 43, 58, .96) !important;
+    border-color: #365264 !important;
+  }
+
+  nav {
+    background: rgba(20, 43, 58, .98) !important;
+    border-color: #365264 !important;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, .35) !important;
+
+    a {
+      color: #f1f5f9 !important;
+
+      &:hover,
+      &.active {
+        background: #294b5c !important;
+        color: #8de1dc !important;
+      }
+
+      &::before {
+        background: linear-gradient(
+          135deg,
+          rgba(141, 225, 220, .15),
+          rgba(245, 199, 94, .12)
+        ) !important;
+      }
+    }
+  }
+
+  .burger {
+    background: #223b4d !important;
+    color: #ffffff !important;
+    border-color: #526779 !important;
+
+    &:hover {
+      background: #075b60 !important;
+      border-color: #8de1dc !important;
+    }
+  }
+}

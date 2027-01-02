@@ -1,16 +1,40 @@
-/* Turns animations off for visitors whose device asks for reduced motion. */
+
+/* =========================================
+   SYSTEM REDUCED MOTION
+   Respects the visitor's device preference.
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
+
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
   }
+
   .reveal {
-    opacity: 1;
-    translate: 0 0;
+    opacity: 1 !important;
+    translate: 0 0 !important;
   }
+}
+
+/* HIDE IMAGES */
+html.a11y-hide-images {
+  img,
+  picture,
+  video {
+    visibility: hidden !important;
+  }
+}
+
+/* LARGE CURSOR */
+/* LARGE ACCESSIBILITY CURSOR */
+
+html.a11y-large-cursor,
+html.a11y-large-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M5 3 L5 38 L15 28 L22 43 L29 40 L22 25 L37 25 Z' fill='white' stroke='black' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto !important;
 }

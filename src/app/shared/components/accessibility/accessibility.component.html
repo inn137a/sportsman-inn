@@ -214,9 +214,6 @@
 
 </div>
 
-@if (readingGuide()) {
-  <div class="reading-guide" [style.top.px]="guideY()" aria-hidden="true"></div>
-}
 
 
     <div class="panel-footer">
@@ -227,4 +224,8 @@
         <span class="footer-note">Sportsman Inn · Accessibility</span>
     </div>
 </section>
+}
+
+@if (readingGuide()) {
+  <div class="reading-guide" [style.top.px]="guideY()" aria-hidden="true"></div>
 }

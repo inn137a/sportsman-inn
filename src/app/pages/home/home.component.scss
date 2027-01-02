@@ -1744,3 +1744,60 @@ figcaption {
     transform: none;
   }
 }
+
+/* =========================================
+   DARK MODE — HOME FACILITIES STRIP
+========================================= */
+
+:host-context(html.a11y-dark-mode) {
+  background: #151d23;
+
+  .facilities-wrap .strip {
+    background: #263842;
+    border-color: #526a77;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+  }
+
+  .facilities-wrap .strip li {
+    color: #f1f6f8;
+  }
+
+  .facilities-wrap .strip li + li {
+    border-color: #526a77;
+  }
+
+  .facilities-wrap .strip li svg {
+    color: #72d0c8;
+  }
+
+  .facilities-wrap .strip li:hover {
+    background: #0b5960;
+    color: #ffffff;
+  }
+
+  .facilities-wrap .strip li:hover svg {
+    color: #f5b82e;
+  }
+}
+/* =========================================
+   HIGH CONTRAST — HOME HERO TEXT
+========================================= */
+
+:host-context(html.a11y-high-contrast) {
+  .hero .copy .eyebrow {
+    color: #f8e7b0 !important;
+  }
+
+  .hero .copy h1 {
+    color: #f4f7fa !important;
+  }
+
+  .hero .copy h1 em {
+    color: #bde8e5 !important;
+  }
+
+  .hero .copy .lead {
+    color: #e5edf2 !important;
+  }
+}
+

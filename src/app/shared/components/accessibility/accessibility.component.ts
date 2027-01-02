@@ -1,7 +1,7 @@
 
 import { Component, HostListener, signal } from '@angular/core';
 
-type TextAlign = 'left' | 'center' | 'right';
+type TextAlign = 'left' | 'center' | 'right' | 'default';
 
 @Component({
   selector: 'app-accessibility',
@@ -16,7 +16,7 @@ export class Accessibility {
   readonly textSize = signal(100);
   readonly textSpacing = signal(false);
   readonly lineHeight = signal(false);
-  readonly textAlign = signal<TextAlign>('left');
+  readonly textAlign = signal<TextAlign>('default');
   readonly readableFont = signal(false);
   readonly dyslexiaFont = signal(false);
 
@@ -115,11 +115,16 @@ toggleDarkMode() {
 
   this.applySettings();
 }
-  toggleInvertColors() {
-    this.invertColors.update(value => !value);
-    this.applySettings();
+ toggleInvertColors() {
+  this.invertColors.update(value => !value);
+
+  if (this.invertColors()) {
+    this.highContrast.set(false);
+    this.darkMode.set(false);
   }
 
+  this.applySettings();
+}
   toggleSaturation() {
     this.lowSaturation.update(value => !value);
     this.applySettings();
@@ -209,44 +214,50 @@ toggleDarkMode() {
     if (target) {
       target.setAttribute('tabindex', '-1');
       target.focus();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+     target.scrollIntoView({
+  behavior: this.reducedMotion() ? 'auto' : 'smooth',
+  block: 'start'
+});
     }
 
     this.isOpen.set(false);
   }
 
   // APPLY ALL SETTINGS
-  private applySettings() {
-    const root = document.documentElement;
+private applySettings() {
+  const root = document.documentElement;
 
-    root.style.fontSize = `${this.textSize()}%`;
+  // Text scaling will be handled separately.
+// Global accessibility text scaling
+root.style.fontSize = `${this.textSize()}%`;
 
-    const classes: Record<string, boolean> = {
-      'a11y-high-contrast': this.highContrast(),
-      'a11y-highlight-links': this.highlightLinks(),
-      'a11y-readable-font': this.readableFont(),
-      'a11y-still': this.reducedMotion(),
-      'a11y-text-spacing': this.textSpacing(),
-      'a11y-line-height': this.lineHeight(),
-      'a11y-dyslexia-font': this.dyslexiaFont(),
-      'a11y-dark-mode': this.darkMode(),
-      'a11y-invert-colors': this.invertColors(),
-      'a11y-low-saturation': this.lowSaturation(),
-      'a11y-hide-images': this.hideImages(),
-      'a11y-large-cursor': this.largeCursor(),
-      'a11y-highlight-headings': this.highlightHeadings(),
-      'a11y-highlight-focus': this.highlightFocus(),
-      'a11y-reading-guide': this.readingGuide(),
-      'a11y-align-center': this.textAlign() === 'center',
-      'a11y-align-right': this.textAlign() === 'right',
-    };
+  const classes: Record<string, boolean> = {
+    'a11y-high-contrast': this.highContrast(),
+    'a11y-highlight-links': this.highlightLinks(),
+    'a11y-readable-font': this.readableFont(),
+    'a11y-still': this.reducedMotion(),
+    'a11y-text-spacing': this.textSpacing(),
+    'a11y-line-height': this.lineHeight(),
+    'a11y-dyslexia-font': this.dyslexiaFont(),
+    'a11y-dark-mode': this.darkMode(),
+    'a11y-invert-colors': this.invertColors(),
+    'a11y-low-saturation': this.lowSaturation(),
+    'a11y-hide-images': this.hideImages(),
+    'a11y-large-cursor': this.largeCursor(),
+    'a11y-highlight-headings': this.highlightHeadings(),
+    'a11y-highlight-focus': this.highlightFocus(),
+    'a11y-reading-guide': this.readingGuide(),
+   'a11y-align-left': this.textAlign() === 'left',
+'a11y-align-center': this.textAlign() === 'center',
+'a11y-align-right': this.textAlign() === 'right',
+  };
 
-    Object.entries(classes).forEach(([name, enabled]) => {
-      root.classList.toggle(name, enabled);
-    });
+  Object.entries(classes).forEach(([name, enabled]) => {
+    root.classList.toggle(name, enabled);
+  });
 
-    this.saveSettings();
-  }
+  this.saveSettings();
+}
 
   private saveSettings() {
     try {
@@ -301,11 +312,19 @@ toggleDarkMode() {
         }
       }
 
-      if (['left', 'center', 'right'].includes(settings.textAlign)) {
-        this.textAlign.set(settings.textAlign);
-      }
+if (['left', 'center', 'right'].includes(settings.textAlign)) {
+  this.textAlign.set(settings.textAlign);
+}
 
-      this.applySettings();
+// Prevent conflicting colour modes after loading saved settings.
+if (this.highContrast()) {
+  this.darkMode.set(false);
+  this.invertColors.set(false);
+} else if (this.darkMode()) {
+  this.invertColors.set(false);
+}
+
+this.applySettings();
     } catch {
       // Ignore invalid or unavailable saved preferences.
     }
@@ -318,7 +337,7 @@ toggleDarkMode() {
     this.textSize.set(100);
     this.textSpacing.set(false);
     this.lineHeight.set(false);
-    this.textAlign.set('left');
+    this.textAlign.set('default');
     this.readableFont.set(false);
     this.dyslexiaFont.set(false);
 
