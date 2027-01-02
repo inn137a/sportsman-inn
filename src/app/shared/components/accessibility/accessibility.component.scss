@@ -699,18 +699,113 @@ z-index: 1 !important;
   }
 }
 
+/* RESPONSIVE ACCESSIBILITY FLOATER */
+
 @media (max-width: 600px) {
   :host .accessibility-trigger {
+    position: fixed !important;
     top: auto !important;
     right: 0 !important;
-    bottom: 105px !important;
+    bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+    z-index: 100002 !important;
+
+    display: grid !important;
+    place-items: center;
+    width: 48px;
+    min-width: 48px;
     min-height: 48px;
-    padding: 12px;
-    transform: none;
-    animation: none;
+    padding: 10px;
+
+    border-radius: 12px 0 0 12px;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  :host .accessibility-trigger svg {
+    width: 25px;
+    height: 25px;
   }
 
   :host .accessibility-trigger .trigger-label {
-    display: none;
+    display: none !important;
+  }
+
+  .accessibility-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+  }
+
+  .accessibility-panel {
+    position: fixed;
+    top: auto !important;
+    right: 8px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    left: 8px !important;
+
+    width: auto !important;
+    max-width: none;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform: none !important;
+    border-radius: 16px;
+    animation: mobilePanelIn 0.25s ease both;
+  }
+
+  .panel-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 14px;
+  }
+
+  .panel-content {
+    padding: 14px;
+  }
+
+  .panel-footer {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .panel-heading h2 {
+    font-size: 1rem;
+  }
+
+  .panel-heading p {
+    font-size: 0.68rem;
+  }
+
+  .option-copy strong {
+    font-size: 0.76rem;
+  }
+
+  .option-copy small {
+    font-size: 0.67rem;
+  }
+
+  .setting-option {
+    gap: 8px;
+    padding-inline: 5px;
+  }
+
+  .option-symbol {
+    width: 33px;
+    height: 33px;
+  }
+}
+
+@keyframes mobilePanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
